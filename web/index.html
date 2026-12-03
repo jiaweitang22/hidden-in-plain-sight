@@ -61,7 +61,7 @@
   <header class="post-head col">
     <h1>Hidden in Plain Sight</h1>
     <p class="subtitle">How do you hide three famous paintings in one cloud of floating paint, so that each appears from exactly one place and nowhere else?</p>
-    <p class="post-meta">By Jiawei Tang &middot; CS180 final project &middot; Fall 2026 &middot; <span id="read-time">14 min read</span></p>
+    <p class="post-meta">By Jiawei Tang &middot; CS180 final project &middot; Fall 2026 &middot; <span id="read-time">15 min read</span></p>
   </header>
 
   <!-- ============================== HERO ============================== -->
@@ -171,7 +171,7 @@
 
   <section class="col">
     <h3>2. Keep the specks small, and their positions fixed</h3>
-    <p><strong>Judge an illusion by the views you don&rsquo;t supervise.</strong> Our first fit supervised only the secret view, and the optimiser grew the Gaussians large and opaque: the secret view was perfect, but the side views showed a smeared copy instead of noise. So we bound each speck&rsquo;s size in secret-view pixels at its own depth: a standard deviation of \(s = \sigma z / f\) with \(0.4 \le \sigma \le 1.5\) pixels. The lower bound follows <a href="https://arxiv.org/abs/2311.16493">Mip-Splatting</a>.</p>
+    <p><strong>Judge an illusion by the views you don&rsquo;t supervise.</strong> Our first fit supervised only the secret view, and the optimiser grew the Gaussians large and opaque: the secret view was perfect, but the side views showed a smeared copy instead of noise. So we bound each speck&rsquo;s size in secret-view pixels at its own depth: a standard deviation of \(s = \sigma z / f\) with \(0.4 \le \sigma \le 1.5\) pixels. A far speck can be physically larger than a near one, but from the secret spot every speck covers about one pixel. The lower bound follows <a href="https://arxiv.org/abs/2311.16493">Mip-Splatting</a>.</p>
     <p>A short fit in <a href="https://github.com/nerfstudio-project/gsplat">gsplat</a> then sharpens the picture: gradient descent (Adam) on each speck&rsquo;s colour, opacity and size, with a loss close to the standard 3DGS one (L1 plus 0.2&nbsp;&times;&nbsp;(1&nbsp;&minus;&nbsp;SSIM)). <strong>Positions stay frozen</strong>: placement decides the scramble from every other angle, and the fit may not undo it. Then we walked around it.</p>
   </section>
 

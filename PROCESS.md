@@ -449,3 +449,5 @@ rationale (the credit stays). The file-size limitation. A repeated "degree 2 add
 
 **Result.** 3,486 → 3,332 counted words, 15 → 14 min. Preview: images load, 14 KaTeX formulas, no errors, anchors
 resolve.
+- Later the same day (user's request): restored the sentence explaining why the size cap scales with depth ("a far
+  speck can be physically larger … covers about one pixel"). Back to 15 min.
