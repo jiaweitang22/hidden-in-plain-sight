@@ -453,3 +453,23 @@ resolve.
   speck can be physically larger … covers about one pixel"). Back to 15 min.
 - Same day (user's request): byline and README now name the whole team: Jiawei Tang, Mohul Shukla, Rushil Saraf and
   Saksham Jain. This closes the open "one author vs. 'we'" item.
+
+## 2026-12-03 — Entry 17: sixth review (cold), framing fixes
+
+**Tried.** A fresh Opus reviewer graded the live article cold: 87/100, upper-middle on the edge of top. Every number
+it traced (tables, Figs 5, 6, 10, studies, jitter) matched the result files and code; deductions were explanations
+and framing.
+
+**Fixed (text only, user's go-ahead).**
+- Capacity: the four-equation argument shows one speck *can* show four colours, but does not explain the fit; every
+  pixel blends many specks (even degree 0 reaches SSIM 0.86). The limit is now "we think" the whole cloud's budget.
+  (The reviewer also cited the dropped Rouen/Sextet runs; not used, per the user's earlier decision.)
+- Placement no longer counted as half of "what is ours": with full-frame paintings it is just the region every
+  camera sees. The intro now leads with view-dependent colour and the joint fit.
+- Intro hiding sentence says the score can miss a smear a person still sees. Pair I's 2° fade now notes that
+  Impression, Sunrise scores only 0.85 at its own spot (`results/between/summary.json`).
+- Subtitle no longer says "exactly one place and nowhere else"; study 3 heading says the paintings blend in between.
+- Fig 8 alt text: only the first four in-between views show the seam.
+
+**Not done.** The "caught it numerically" sentence stays (user's decision; the check was ad hoc, entry 11). No SH-0
+between-spots run; no human recognition test. Length 3,412 counted words, 15 min.
