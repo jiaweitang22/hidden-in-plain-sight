@@ -61,7 +61,7 @@
   <header class="post-head col">
     <h1>Hidden in Plain Sight</h1>
     <p class="subtitle">How do you hide three famous paintings in one cloud of floating paint, so that each appears from exactly one place and nowhere else?</p>
-    <p class="post-meta">By Jiawei Tang &middot; CS180 final project &middot; Fall 2026 &middot; <span id="read-time">16 min read</span></p>
+    <p class="post-meta">By Jiawei Tang &middot; CS180 final project &middot; Fall 2026 &middot; <span id="read-time">17 min read</span></p>
   </header>
 
   <!-- ============================== HERO ============================== -->
@@ -86,8 +86,8 @@
   <!-- ============================== INTRO ============================== -->
   <section class="col">
     <p class="dropcap">Walk around the cloud in Fig&nbsp;1 and you see coloured noise. Stop at one exact spot and the noise snaps into <i>The Great Wave</i>. Take a quarter turn and the same specks become <i>The Starry Night</i>. Look down from above and they become <i>Girl with a Pearl Earring</i>.</p>
-    <p>Our gallery hides ten public-domain paintings in five such clouds, and runs in a web browser. Every painting is reproduced from its own spot with SSIM from 0.947 to 0.985 (a similarity score where 1 is a perfect copy), and the views in between are noise.</p>
-    <p>The method is two old ideas put together. <strong>Keep a speck only where every secret camera&rsquo;s line of sight through its painting crosses</strong>, the way Shadow Art carves a sculpture. <strong>Then let each speck show a different colour toward each camera</strong>, which every 3D Gaussian splat can already do. This post explains how we got there, what we measured, and what surprised us.</p>
+    <p>Our <a href="viewer.html">gallery</a> hides ten public-domain paintings in five such clouds, and runs in a web browser, so you can try it yourself. Every painting is reproduced from its own spot with SSIM from 0.947 to 0.985 (a similarity score where 1 is a perfect copy), and the views in between are mostly noise.</p>
+    <p>The method is two old ideas put together. <strong>Keep a speck only where every secret camera&rsquo;s line of sight through its painting crosses</strong>, the way Shadow Art carves a sculpture; that alone gets most of the way. <strong>Then let each speck show a slightly different colour toward each camera</strong>, which every 3D Gaussian splat can already do, to clean up the places where the paintings disagree. This post explains how we got there, what we measured, and what surprised us.</p>
   </section>
 
   <!-- ============================== PROBLEM ============================== -->
@@ -120,14 +120,13 @@
       </table>
     </div>
 
-    <p>Our medium is <strong>3D Gaussian splatting</strong> (3DGS). A 3DGS scene is a list of small, coloured, semi-transparent blobs (Gaussians), and a fast rasteriser draws them from any camera. Normally the blobs are fitted to photos of a real place; we build a cloud from scratch. Unlike a shadow or a hanging object, <strong>a splat&rsquo;s colour can change with the direction you look from</strong>. That one property is what lets a single cloud carry several full-colour paintings. And unlike Illusion3D, nothing is generated: the paintings themselves are reproduced.</p>
+    <p>Our medium is <strong>3D Gaussian splatting</strong> (3DGS). A 3DGS scene is a list of small, coloured, semi-transparent blobs (Gaussians), and a fast rasteriser draws them from any camera. Normally the blobs are fitted to photos of a real place; we build a cloud from scratch. Unlike a shadow or a hanging object, <strong>a splat&rsquo;s colour can change with the direction you look from</strong>, which cleans up the places where several paintings sharing one cloud disagree. And unlike Illusion3D, nothing is generated: the paintings themselves are reproduced.</p>
   </section>
 
   <!-- ============================== DATA ============================== -->
   <section id="data" class="col">
     <h2>The data, and how we measure</h2>
     <p><strong>The paintings.</strong> Ten famous, public-domain paintings from Wikimedia Commons (1280&nbsp;px versions; full list in the <a href="#credits">credits</a>), each cropped to a square on its short side and resized to 768&times;768. We chose masterpieces on purpose. Our early tests used simple drawings, and they worked, but a drawing appearing out of noise is a curiosity. A painting everyone knows, recognised in a split second, is the moment the trick lands. The square crop is not cosmetic; <a href="#two">step two</a> explains why the multi-painting clouds need it.</p>
-    <p>The paintings are not interchangeable. Vermeer&rsquo;s soft portrait and Hokusai&rsquo;s fine linework behave differently once the camera moves, and the <a href="#zone">reveal-zone study</a> measures one of each.</p>
     <p><strong>The clouds.</strong> Each cloud is a standard 3DGS file of 379k to 555k specks, 39 to 58&nbsp;MB, viewed in the browser with three.js and Spark. We train them on a Colab T4 GPU with gsplat.</p>
     <p><strong>The measurements.</strong> Three questions, each with a number:</p>
     <ul class="lessons">
@@ -135,7 +134,7 @@
       <li><strong>Coverage:</strong> the share of the painting&rsquo;s pixels with a speck within one pixel. Are there holes?</li>
       <li><strong>Recognisability away from the spot:</strong> is the painting gone?</li>
     </ul>
-    <p>The third one needed its own metric, because <strong>SSIM flattered us</strong>. Orbited 120&deg; away, with the painting completely gone, SSIM still reported about 0.5: the dark background of the render matched the dark border around the picture. So we score only what the cloud adds, and only where the painting is: the normalised cross-correlation (NCC) between the render with the empty background subtracted and the painting, measured over the painting&rsquo;s pixels. It is 1 when the painting is fully there and near 0 when it is scrambled. It is strict (a perfect painting shifted by two pixels also scores low), which is the right kind of strict here, because the painting really does slide apart as you move.</p>
+    <p>The third one needed its own metric, because <strong>SSIM flattered us</strong>. On an early test drawing (an eye on a dark background), orbited 120&deg; away with the drawing completely gone, SSIM still reported about 0.4: the dark background of the render matched the dark background of the drawing. So we score only what the cloud adds, and only where the painting is: the normalised cross-correlation (NCC) between the render with the empty background subtracted and the painting, measured over the painting&rsquo;s pixels. It is 1 when the painting is fully there and near 0 when it is scrambled. It is strict (a perfect painting shifted by two pixels also scores low), which is the right kind of strict here, because the painting really does slide apart as you move.</p>
   </section>
 
   <!-- ============================== STEP ONE ============================== -->
@@ -190,7 +189,7 @@
   <!-- ============================== TURN ============================== -->
   <section id="turn" class="col">
     <h2>The turn: rows stay rows</h2>
-    <p>From the side, the cloud reads as the painting <em>extruded</em> into a tube of horizontal bands: green sky on top, the dark dress at the bottom. That gives the trick away. We first blamed the depth range, but spreading the specks through a long box of depths instead of a ball looked almost the same. The cause is geometric.</p>
+    <p>From the side, the cloud reads as the painting <em>extruded</em> into a tube of horizontal bands: green sky on top, the dark dress at the bottom. That gives the trick away. We first blamed the depth range, but a long box of depths and a ball looked almost the same. The cause is geometric.</p>
     <p>When you move, each speck slides along a fixed track in your view. Its depth decides only <em>where</em> on the track it lands; it can never jump to another track. Geometers call that track the <strong>epipolar line</strong>. For a sideways step the epipolar lines are exactly horizontal; for an orbit around the vertical axis they are horizontal on the horizon and fan out slowly above and below it. Either way, depth can shuffle a row&rsquo;s pixels left and right, but cannot move them to another row.</p>
     <blockquote class="pull">Depth can scramble a picture&rsquo;s columns. It can never scramble its rows.</blockquote>
     <p>No choice of depths removes the tube. The feedback we got on this version was blunt: <em>&ldquo;the dots just form a cylinder; it doesn&rsquo;t seem that impressive.&rdquo;</em> Fair. So we stopped treating the side view as a flaw. If it will have structure whatever we do, we can choose the structure: <strong>make the side view show a second painting</strong>. This is the pivot the project is built on.</p>
@@ -202,7 +201,7 @@
 
     <h3>4. Carve where the lines of sight cross</h3>
     <p>In stereo vision you are given a pixel in each of two cameras and triangulate the 3D point that projects to both. We run it backwards: we choose 3D points so that they land on painting A&rsquo;s pixels in camera A <em>and</em> on painting B&rsquo;s pixels in camera B, a quarter turn away. A point is kept only if every camera sees its own painting there.</p>
-    <p>The set of such points is the intersection of the cameras&rsquo; cones of sight: a <strong>visual hull</strong>, the object behind space carving and behind Shadow Art. We never build a voxel grid; we sample. Pick a random pixel in one camera and a random point on its ray inside the ball, project it into every other camera, and keep it if it lands on the painting there.</p>
+    <p>The set of such points is the intersection of the cameras&rsquo; cones of sight: a <strong>visual hull</strong> (<a href="https://doi.org/10.1109/34.273735">Laurentini, 1994</a>), the object behind space carving (<a href="https://doi.org/10.1023/A:1008191222954">Kutulakos &amp; Seitz, 2000</a>) and behind Shadow Art. We never build a voxel grid; we sample. Pick a random pixel in one camera and a random point on its ray inside the ball, project it into every other camera, and keep it if it lands on the painting there.</p>
   </section>
 
   <figure class="fig col-wide">
@@ -216,7 +215,7 @@
 
   <section class="col">
     <h3>5. Make every row count</h3>
-    <p>&ldquo;Rows stay rows&rdquo; now works for us, but it also constrains us. Two cameras at the same height share rows: a speck on row \(v\) of painting A lands near row \(v\) of painting B. If A has paint in a row where B has none, those pixels can never be covered. The fix is in the data: <strong>square crops that fill the frame</strong>, so every row has paint in every view. Coverage is then 0.987 to 0.997 in every gallery scene.</p>
+    <p>&ldquo;Rows stay rows&rdquo; now works for us, but it also constrains us. Two cameras at the same height roughly share rows: a speck high in painting A lands high in painting B, and one near the horizon stays near it. If A has paint in a band of rows where B has none, those pixels are hard to cover. The fix is in the data: <strong>square crops that fill the frame</strong>, so every row has paint in every view. Coverage is then 0.987 to 0.997 in every gallery scene.</p>
 
     <h3 id="colour">6. Give each speck one colour per direction</h3>
     <p>A speck inside the hull is wanted by every painting, and they rarely agree on its colour. 3DGS already has the tool for this: <strong>view-dependent colour</strong>, stored as spherical harmonics (SH). At degree 1 it is simpler than it sounds. Per colour channel, the colour a speck shows along unit viewing direction \(\mathbf{d}\) is a base colour plus a linear function of the direction:</p>
@@ -228,8 +227,8 @@
   </section>
 
   <figure class="fig col-full">
-    <div class="dark scroller"><img class="sheet" src="media/three_paintings.jpg" width="1800" height="600" loading="lazy" alt="Top row: The Great Wave, The Starry Night and Girl with a Pearl Earring, each target followed by its render from the cloud, nearly identical. Bottom row: six in-between views of the same cloud, all coloured noise; the first still shows faint horizontal bands of the wave."></div>
-    <figcaption><b class="fig-label">Fig 5.</b> Three paintings, one cloud of 555k specks. Top: each target and the cloud from its spot (front, side, 80&deg; above). Bottom: six views in between (20&deg;, 45&deg;, 70&deg; around; 45&deg; around and 40&deg; up; 45&deg; up; 135&deg; around and 20&deg; up). Only the first still shows bands of the wave.</figcaption>
+    <div class="dark scroller"><img class="sheet" src="media/three_paintings.jpg" width="1800" height="600" loading="lazy" alt="Top row: The Great Wave, The Starry Night and Girl with a Pearl Earring, each target followed by its render from the cloud, nearly identical. Bottom row: six in-between views of the same cloud, mostly coloured noise; the first, 20 degrees from its spot, still shows the dark shape of the wave smeared sideways, and two others show faint patches of colour."></div>
+    <figcaption><b class="fig-label">Fig 5.</b> Three paintings, one cloud of 555k specks. Top: each target and the cloud from its spot (front, side, 80&deg; above). Bottom: six views in between (20&deg;, 45&deg;, 70&deg; around; 45&deg; around and 40&deg; up; 45&deg; up; 135&deg; around and 20&deg; up). None shows a painting, but they are not pure noise: the first, only 20&deg; from its spot, still shows the wave&rsquo;s dark shape smeared sideways, and the fourth and sixth have faint patches of colour.</figcaption>
   </figure>
 
   <!-- ============================== RESULTS ============================== -->
@@ -249,7 +248,7 @@
         </tbody>
       </table>
     </div>
-    <p>Between the spots, the pairs look like the Trio in Fig&nbsp;5: noise, with faint bands of a painting in the in-between view closest to its spot.</p>
+    <p>Between the spots, the pairs look like the Trio in Fig&nbsp;5: mostly noise, though a view close to a spot still shows that painting smeared sideways.</p>
   </section>
 
   <figure class="fig col-wide live" id="live-viewer">
@@ -267,9 +266,9 @@
   <!-- ============================== STUDIES ============================== -->
   <section id="studies" class="col">
     <h2>How far it goes: three studies</h2>
-    <p>The gallery shows that the method works. These studies ask <em>how far</em>. Each changes one thing from the same baseline: <i>The Great Wave</i> and <i>The Starry Night</i>, 500k sampled specks, SH degree 1, 1000 steps. The baseline appears in every table.</p>
+    <p>The gallery shows that the method works. These studies ask <em>how far</em>. Each changes one thing from the same baseline: <i>The Great Wave</i> and <i>The Starry Night</i>, 500k sampled specks, SH degree 1, 1000 steps. The baseline appears in every table. Each setting is a single training run, so differences under about 0.01 may be noise.</p>
 
-    <h3>1. View-dependent colour is the whole trick</h3>
+    <h3>1. One colour per speck gets most of the way</h3>
     <p>At SH degree 0 a speck has one colour from every direction, so every speck the two cones share has to compromise.</p>
     <div class="table-wrap">
       <table class="data">
@@ -279,9 +278,10 @@
         </tbody>
       </table>
     </div>
-    <p>One colour per speck caps both paintings near 0.85. One linear term per channel recovers almost everything; degree 2 adds only 0.003 and 0.008.</p>
+    <figure class="fig col-wide"><div class="dark scroller"><img class="sheet" src="media/sh0_edges.jpg" width="1600" height="400" loading="lazy" alt="The Great Wave and The Starry Night, each next to its render from a one-colour-per-speck cloud. The renders match except for a strip of mixed-up colour along the Wave's right edge and the Starry Night's left edge."></div><figcaption><b class="fig-label">Fig 7.</b> One colour per speck (SH degree 0): each target, then the cloud from its spot. The paintings are already there; the damage is a strip along one edge of each.</figcaption></figure>
+    <p>That surprised us: <strong>the carving does most of the work</strong>. With one colour per speck both paintings are already recognisable, and about half of each painting&rsquo;s SSIM loss sits in the outer tenth of its width, along one edge (Fig&nbsp;7). View-dependent colour repairs those strips; degree 2 adds only 0.003 and 0.008 more.</p>
 
-    <h3>2. Degree 1 holds four paintings, not three</h3>
+    <h3>2. Four paintings fit, against our prediction</h3>
     <p>Same budget, one to four paintings: front, side, back and top. Counting &ldquo;three directional terms&rdquo;, we predicted degree 1 would break at four, so the four-painting cloud also runs at degree 2.</p>
     <div class="table-wrap">
       <table class="data">
@@ -291,7 +291,7 @@
         </tbody>
       </table>
     </div>
-    <figure class="fig col-wide" id="fig-capacity"><img src="media/study_capacity.png" alt="Scatter plot: mean SSIM per spot falls from 0.99 with one painting to about 0.91 with four; SH degree 2 lifts the four-painting cloud by about 0.01." loading="lazy"><figcaption><b class="fig-label">Fig 7.</b> Each extra painting costs about 0.02&ndash;0.03 SSIM per spot at a fixed budget of 500k specks, with no cliff at four.</figcaption></figure>
+    <figure class="fig col-wide" id="fig-capacity"><img src="media/study_capacity.png" alt="Scatter plot: mean SSIM per spot falls from 0.99 with one painting to about 0.91 with four; SH degree 2 lifts the four-painting cloud by about 0.01." loading="lazy"><figcaption><b class="fig-label">Fig 8.</b> Each extra painting costs about 0.02&ndash;0.03 SSIM per spot at a fixed budget of 500k specks, with no cliff at four.</figcaption></figure>
     <p>The cliff never came; the weakest spot of the four (the back) still scores 0.88. Writing the algebra out explains why. Four cameras give four equations in the four unknowns \(a, \mathbf{g}\): exactly determined, and solvable unless the tips of the four viewing directions lie in one plane (as four spots at the same height would). Our prediction had counted the three directional terms and forgotten the base colour. The slope that remains is mostly not a colour limit (degree 2 adds only about 0.01): coverage also slips from 0.999 to about 0.98 as the same budget is shared by more paintings.</p>
 
     <h3>3. Spots can be 15&deg; apart</h3>
@@ -307,7 +307,7 @@
     <p>Both paintings stay above 0.90 even 15&deg; apart. What changes is the walk between them:</p>
     <figure class="fig col-wide">
       <div class="dark scroller"><img class="sheet" src="media/separation_15.jpg" width="1500" height="369" loading="lazy" alt="Four renders: The Great Wave at its spot, The Starry Night at its spot 15 degrees away, then 20 degrees round a blurred Starry Night still visible, and at 45 degrees horizontal bands."></div>
-      <figcaption><b class="fig-label">Fig 8.</b> With spots 15&deg; apart, one painting dissolves into the next instead of passing through noise. From left: the <i>Wave</i> at its spot, the <i>Starry Night</i> at its spot, 20&deg; round (a blurred <i>Starry Night</i>), and 45&deg; round.</figcaption>
+      <figcaption><b class="fig-label">Fig 9.</b> With spots 15&deg; apart, one painting dissolves into the next instead of passing through noise. From left: the <i>Wave</i> at its spot, the <i>Starry Night</i> at its spot, 20&deg; round (a blurred <i>Starry Night</i>), and 45&deg; round.</figcaption>
     </figure>
 
     <p>One last knob, the speck budget: <strong>500k specks is the knee.</strong> With fewer, the 1.5-pixel size cap leaves holes (at 250k, coverage drops to 0.96 and SSIM to 0.89 &middot; 0.85); doubling to 1M gains only 0.02&ndash;0.03, for a file twice the size.</p>
@@ -321,41 +321,33 @@
 
   <figure class="fig col-wide light" id="reveal-figure">
     <img src="media/reveal_zone_paintings.png" width="1350" height="510" loading="lazy" alt="Two line charts of recognisability against sideways step and orbit angle for Girl with a Pearl Earring and The Great Wave. Solid sharp curves fall steadily; dashed jitter-trained curves stay high much longer, especially for the Pearl Earring.">
-    <figcaption><b class="fig-label">Fig 9.</b> A wobbly camera during training widens the reveal zone. Two single-painting clouds (400k specks each), trained sharp (solid, 1200 steps) or with camera jitter (dashed, 1500 steps). Left: stepping sideways, as a percentage of the distance to the cloud. Right: orbiting around it.</figcaption>
+    <figcaption><b class="fig-label">Fig 10.</b> A wobbly camera during training widens the reveal zone. Two single-painting clouds (400k specks each), trained sharp (solid, 1200 steps) or with camera jitter (dashed, 1500 steps). Left: stepping sideways, as a percentage of the distance to the cloud. Right: orbiting around it.</figcaption>
   </figure>
 
   <section class="col">
-    <p><strong>The cost depends on the painting.</strong> At a 5% step, jitter takes the <i>Pearl Earring</i> from 0.77 to 0.98, and Vermeer&rsquo;s soft portrait loses nothing at the spot. Hokusai&rsquo;s fine spray and linework do: the <i>Wave</i> drops from 0.98 to 0.89 at its spot, because detail that small cannot survive a camera that will not hold still.</p>
-    <p><strong>Jitter trades surprise for discoverability.</strong> The optimiser fades out the specks that move most under the wobble, so the cloud flattens towards a billboard, and the jittered <i>Pearl Earring</i> still scores 0.40 from 60&deg; away: the painting is no longer hidden. The gallery therefore uses sharp clouds, and makes them findable another way, with a warmer/colder meter and a &ldquo;show me&rdquo; button.</p>
+    <p><strong>The price is sharpness.</strong> At a 5% step, jitter takes the <i>Pearl Earring</i> from 0.77 to 0.98. At its spot the portrait stays just as recognisable (0.996 to 0.992) but turns visibly softer: SSIM falls from 0.97 to 0.63. Hokusai&rsquo;s fine spray and lettering suffer more (recognisability 0.98 to 0.89, SSIM 0.95 to 0.54), because detail that small cannot survive a camera that will not hold still.</p>
+    <p><strong>Jitter trades surprise for discoverability.</strong> The jittered <i>Pearl Earring</i> still scores 0.40 from 60&deg; away, where the sharp one scores 0.11: the painting is no longer hidden. We think the optimiser fades out the specks that move most under the wobble, flattening the cloud towards a billboard; consistent with that, the jittered clouds keep 7&ndash;11% fewer specks (though they also trained longer), but we did not test it directly. The gallery therefore uses sharp clouds, which are both crisper and better hidden, and makes them findable another way, with a warmer/colder meter and a &ldquo;show me&rdquo; button.</p>
   </section>
 
   <!-- ============================== JOURNEY ============================== -->
   <section id="journey" class="col">
     <h2>What we learned</h2>
-    <p>Each turn in the project came from a result that didn&rsquo;t look the way we expected.</p>
-    <ol class="timeline">
-      <li><strong>A blob, not a painting.</strong> <span class="dec">Decision:</span> cap speck size, and judge every result by the views we never trained on.</li>
-      <li><strong>A tube.</strong> <span class="dec">Decision:</span> stop patching and work out <em>why</em>: rows stay rows.</li>
-      <li><strong>&ldquo;It&rsquo;s just a cylinder.&rdquo;</strong> <span class="dec">Decision:</span> stop treating the side view as a flaw and give it a second painting.</li>
-      <li><strong>A metric that flattered us.</strong> <span class="dec">Decision:</span> replace SSIM with masked NCC before trusting any reveal-zone number.</li>
-      <li><strong>From drawings to paintings.</strong> <span class="dec">Decision:</span> build the gallery from ten masterpieces, and give every cloud a neutral title so the gallery doesn&rsquo;t spoil it.</li>
-      <li><strong>Three, then the question of four.</strong> <span class="dec">Decision:</span> instead of claiming more, run controlled studies. One of them overturned our own prediction.</li>
-    </ol>
+    <p>Every turn in the project came from a result that didn&rsquo;t look the way we expected: a blob (so we capped speck size and judged every result by views we never trained on), a tube (so we worked out why rows stay rows, and gave the side view a second painting), a metric that flattered us (so we built our own), and a prediction that four paintings would fail (so we measured, and they didn&rsquo;t). The lesson we would pass on: <strong>when a result looks wrong, find out why before patching it</strong>. The reason behind the tube became the project&rsquo;s central idea.</p>
 
     <h3>Working with coding agents</h3>
-    <p>We used coding agents for implementation, as the course encourages: they wrote most of the code and ran experiments on a Colab T4 GPU. The research decisions were ours. We diagnosed the blob failure and chose the size cap, worked out why rows stay rows, decided to turn the side view into a second painting, rejected SSIM for reveal zones and designed the masked-NCC metric, and chose which studies to run. Each of those decisions came from reading the renders ourselves. When an agent&rsquo;s explanation was wrong (our first account of why four paintings fit), we caught it by checking the four-equation system numerically.</p>
+    <p>We used coding agents for implementation, as the course encourages: they wrote most of the code and ran experiments on a Colab T4 GPU. The research decisions above were ours, each made by reading the renders ourselves, as were the masked-NCC metric and the choice of studies. When an agent&rsquo;s explanation was wrong (our first account of why four paintings fit), we caught it by checking the four-equation system numerically.</p>
   </section>
 
   <!-- ============================== BORROWED ============================== -->
   <section id="borrowed" class="col">
     <h2>What we borrowed</h2>
-    <p>Almost no single piece here is new. What is ours is the combination (visual-hull carving plus view-dependent splat colour, so that several full-colour paintings share one cloud) and the measurements of how far it reaches.</p>
+    <p>Almost no single piece here is new. What is ours is the combination (visual-hull carving plus view-dependent splat colour, so that several full-colour paintings share one cloud) and the measurements of how far it reaches. Hiding things in a splat scene is not new either: <a href="https://arxiv.org/abs/2405.15118">GS-Hider</a> (Zhang et al., 2024) hides a secret image or scene that only a trained decoder network can recover. Ours are hidden in plain sight; all you need is the right place to stand.</p>
     <div class="table-wrap breakout">
       <table class="data prior">
         <thead><tr><th>Work</th><th>What we took</th></tr></thead>
         <tbody>
           <tr><td><a href="https://arxiv.org/abs/2308.04079">3D Gaussian Splatting</a> and <a href="https://github.com/nerfstudio-project/gsplat">gsplat</a><small>Kerbl et al., SIGGRAPH 2023; Ye et al., 2024</small></td><td>The representation, its SH colour model, the L1 + SSIM loss, and the differentiable rasteriser we train with. SH colour was designed for realistic reflections; we use it to hide pictures.</td></tr>
-          <tr><td><a href="https://graphics.stanford.edu/~niloy/research/shadowArt/shadowArt_sigA_09.html">Shadow Art</a><small>Mitra &amp; Pauly, SIGGRAPH Asia 2009</small></td><td>The hull: keep only what is consistent with every view. Our carving is its colour version.</td></tr>
+          <tr><td><a href="https://doi.org/10.1109/34.273735">Visual hull</a>, <a href="https://doi.org/10.1023/A:1008191222954">space carving</a> and <a href="https://graphics.stanford.edu/~niloy/research/shadowArt/shadowArt_sigA_09.html">Shadow Art</a><small>Laurentini, TPAMI 1994; Kutulakos &amp; Seitz, IJCV 2000; Mitra &amp; Pauly, SIGGRAPH Asia 2009</small></td><td>The hull: keep only what is consistent with every view. Shadow Art turned it into art with silhouettes; our carving does the same with full-colour paintings.</td></tr>
           <tr><td><a href="https://arxiv.org/abs/2412.09625">Illusion3D</a><small>Feng et al., 2024</small></td><td>Scheduled camera jitter during optimisation: our reveal-zone knob.</td></tr>
           <tr><td><a href="https://arxiv.org/abs/2311.16493">Mip-Splatting</a><small>Yu et al., CVPR 2024</small></td><td>Why sub-pixel Gaussians misbehave; the size floor.</td></tr>
         </tbody>

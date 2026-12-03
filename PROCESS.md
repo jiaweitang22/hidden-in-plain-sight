@@ -83,7 +83,7 @@ speck belongs to — rows stay rows, only their horizontal order scrambles. Any 
 camera's rays has this property; real anamorphic street art does too (you see coloured fragments, not noise).
 Text and big flat shapes keep the most row structure, so they stay partly readable from the side.
 
-**Metric fix.** SSIM to the hidden image stayed around 0.5 even at 120°, because the matching dark
+**Metric fix.** SSIM to the hidden image stayed around 0.4 even at 120° (0.38–0.40, recomputed from the saved sheets on 2026-12-03), because the matching dark
 background counts as "similar". We switched to normalised cross-correlation (NCC) over the picture's region
 only: 1.0 at the secret spot, near 0 when scrambled.
 
@@ -267,3 +267,33 @@ method, numbered method steps, insights as bold claim sentences next to their ev
 - Same day, after checking each section against the course instructions (user's request): the budget study became
   one sentence in the studies section ("500k specks is the knee"); its table is gone. Every other section maps to a
   line of the instructions and stays.
+
+## 2026-12-03 — Entry 11: two fresh-eyes grades, credibility fixes
+
+**Tried.** Two independent Opus reviewers, each reading the course instructions first, graded the final deliverable
+cold (the second never saw the first's report). First: about 89/100, on the top-bucket line. Second, after the first
+round of fixes: 84/100, upper-middle near the line. Both scored credibility (never oversell) lowest.
+
+**Found and checked against the files.**
+- The SH section overclaimed ("view-dependent colour is the whole trick", "caps near 0.85"). The SH-0 renders
+  (`results/study/sh_0/sheet.png`) are close to the targets; per-column SSIM on that sheet puts about half of each
+  painting's SSIM loss (1 − SSIM) in the outer tenth of its width (Wave right edge 0.47 vs about 0.97 elsewhere;
+  Starry Night left edge 0.53). New Fig 7 (`web/media/sh0_edges.jpg`) is a crop of that sheet.
+- "SSIM about 0.5 at 120°" was untraced. Recomputing SSIM from the saved eye sheets (`docs/process/01_*`, `03_*`)
+  reproduces the logged jitter numbers exactly (0.737 → 0.953 at a 2% step) and gives 0.38–0.40 at 120°. The article
+  now says about 0.4, on the eye drawing.
+- The four-equation check (`a + g·d = c` for front, side, back, 80° top): det 1.97, residual 1e-16. Claim kept.
+- Jitter is not free at the spot. `results/vm_eval/a3_*/scene.json` (SSIM at 768 px from `hips/option_a.py`):
+  Pearl 0.966 → 0.629, Wave 0.952 → 0.543; masked NCC barely moves for the Pearl (0.996 → 0.992). "Loses nothing at
+  the spot" was wrong; the text now says jitter costs sharpness.
+- Jitter kept counts: 7.3% (Pearl) and 11.3% (Wave) fewer specks, with 1500 vs 1200 steps; the billboard account
+  is now "we think".
+- Fig 5 caption: in-between views are mostly noise, but the 20° view still shows the wave's shape and two others
+  show colour patches.
+- Row sharing between two cameras is approximate (rows move tens of pixels at 90°); softened to "roughly share".
+- Slab came before ball (entries 2–3); the turn section no longer implies the reverse.
+
+**Decisions.** Text-only fixes (no GPU). Added Laurentini 1994 and Kutulakos & Seitz 2000 (visual hull, space
+carving) and a GS-Hider line (hidden data in 3DGS needing a decoder, vs. ours needing only a place to stand). The
+timeline became two sentences. Kept as a limitation, not fixed: "noise in between" for multi-painting clouds is judged
+by eye, not measured (needs a GPU run of `hips/eval_reveal.py` on `mv3_art`).

@@ -14,7 +14,8 @@ hide two or three different paintings, each with its own secret spot.
 - **Several paintings in one cloud (`hips/multi_view.py`).** A speck is kept only where *every* secret camera
   sees its own painting there: the intersection of the cameras' cones of sight (a visual hull, i.e. space
   carving; stereo triangulation run backwards). Each speck has SH degree-1 colour, so it can show a different
-  colour toward up to three roughly perpendicular cameras. A joint gsplat fit over all views cleans up.
+  colour toward each camera: four unknowns per channel, so up to four cameras (see the capacity study in the
+  article). A joint gsplat fit over all views cleans up.
 - **Measurements.** Reveal zone (how far you can move from the spot), separation between spots, capacity
   (1–4 paintings per cloud), colour model (SH 0/1/2) and speck budget. See `PROCESS.md` for the story,
   including what failed and why we changed direction.
