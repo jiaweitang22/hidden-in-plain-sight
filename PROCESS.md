@@ -322,3 +322,55 @@ All numbers it traced (20+) matched; the deductions were mechanism and caption c
 
 **Open.** Unchanged: "noise in between" for multi-painting clouds is judged by eye (needs a GPU run). The byline names
 one author while the text says "we".
+
+## 2026-12-03 — Entry 13: measuring the views between the spots; fourth review
+
+**Why.** Entries 11 and 12 left one gap open: the central claim, that the views between the secret spots are noise,
+was judged by eye for the multi-painting clouds. The user asked for it to be measured, as a short table beside Fig 5
+(not the walk-and-random-views section reverted on 2026-11-25), plus two smaller GPU checks, and a fresh review.
+
+**Method.** `hips/eval_between.py` (new; reuses `eval_reveal.py`'s renderer and masked NCC): for every pair of spots
+the camera moves along the shortest arc at the secret distance in 1° steps (0.5° for the 15° cloud), orientation
+slerped so both ends are exactly the secret cameras; every painting is scored at every step and at the six in-between
+views of the contact sheets. 512 px renders. `hips/ncc_calibration.py` (new, CPU) says what a score means: every pair
+of different gallery paintings against each other, and each painting against itself shifted. `hips.figures between`
+summarises. Runs: `remote/exp_between.sh` on a Colab T4 (session `hips`, stopped afterwards) on the four uploaded
+multi-painting gallery clouds, plus two study clouds retrained with the same seed and settings (Wave + Starry Night,
+500k, 1000 steps): SH 1 at 90° (SSIM 0.9668 / 0.9484, logged 0.9668 / 0.9483) and 90°→15° (0.9286 / 0.9009, logged
+0.9286 / 0.9011). Outputs: `results/between/`, `results/study/sh_1/`, `results/study/sep_15_rerun/`.
+
+**Found.**
+- Calibration (`results/between/ncc_calibration.json`): two unrelated paintings score −0.17 to 0.32 against each other.
+  A painting shifted 2 px still scores 0.66 to 0.96 (10 px: 0.50 to 0.88). The article's "a perfect painting shifted
+  by two pixels also scores low" was wrong; NCC is forgiving of small shifts, not strict.
+- Between the spots (`results/between/summary.json`): halfway between any two spots, the best score of any painting is
+  0.33 (Trio), 0.15, 0.04 and 0.14 (Pairs I–III). Most paintings fall to chance (≤ 0.32) within 2° to 17° of their
+  spot. Negative result: the Trio's Pearl Earring, walking from its spot (above) toward the Wave's (front), stays above
+  0.5 until 19° and above chance until 43°; the renders (`results/between/mv3_art_strip.png`, 0/10/20/30/40°) show it
+  plainly at 20° and as a faint ghost at 40°. Fig 5's fifth view (45° up, 35° from the Pearl spot) scores 0.35 for it,
+  so its caption ("none shows a painting") was wrong. Birth of Venus also lingers (chance after 26°).
+- Guess, not tested: the Pearl walk smears that view vertically, and the portrait's long vertical shapes survive a
+  vertical smear (an ad-hoc check, not scripted, found the portrait tolerates a vertical shift a little better than a
+  horizontal one; a hint, not a test).
+- Fig 7 with matching clouds: the SH-1 twin of the SH-0 study cloud, at the same six angles, is mostly noise with no
+  seam (`results/study/sh_1/sheet.png`). The earlier comparison (SH-0 pair vs SH-1 Trio) is replaced.
+- Fig 9: halfway between spots 15° apart (7.5°) both paintings show as a double exposure, each scoring about 0.3
+  (Wave 0.31, Starry Night 0.33); 20° round (5° past the second spot) the Starry Night scores 0.46.
+- Code checks for mechanism claims: fitted colours are not "a blend of the targets". An ad-hoc read of the Trio PLY (not
+  scripted) found many specks with a channel above 1 even from the spots (overlapping specks composite back to the
+  painting), so the blend wording (step 6, limitations) was dropped, and no number replaces it. The fit loss is L1 + 0.2·(1 − SSIM),
+  close to but not the standard 3DGS weighting. For an orbit, epipolar lines fan out away from the horizon, so "depth
+  can never move a pixel to another row" holds exactly only for sideways steps.
+- Prior work: Illusion3D (arXiv 2412.09625) takes "text prompts or images" and optimises a neural texture on a shape
+  (a cube); its camera jitter is a linear ramp over training. The table row and the "nothing is generated" contrast
+  were corrected.
+
+**Decisions.** New table under Results; Fig 5 caption names the ghost; Fig 7 now has three rows (SH 0 spots, SH 0
+in-between, SH 1 in-between); Fig 9 swaps the 45° bands panel for the halfway view. The "What we borrowed" table went
+(every row repeated a credit given where the technique is used); its one unique line joined the paragraph. Untested
+fixes in Limitations are now marked untested. Length: 4,088 → 4,089 counted words (page.js count), still 18 min.
+Also: `remote/push_code.sh` now creates `/content/{hips,logs,out}` (a fresh VM had none, so the first bootstrap launch
+silently failed).
+
+**Open.** The byline names one author while the text says "we". "Gone" is still judged by NCC, not by people.
+`web/media/sh0_edges.jpg` and `separation_15.jpg` are no longer referenced.

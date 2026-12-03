@@ -159,6 +159,71 @@ def reveal_paintings(d, out):
     print("wrote", out)
 
 
+def between(d, chance_json, out_json):
+    """Summary of eval_between.py runs (Fig 5's table): for each painting and each neighbouring spot, the
+    degrees from its own spot until its score first falls to the chance ceiling (the highest NCC two unrelated
+    paintings reach, ncc_calibration.py); and the best score of any painting halfway between two spots."""
+    ceil = json.load(open(chance_json))["unrelated"]["max"]
+    res = {"chance_ceiling": ceil, "scenes": {}}
+    for name in ["mv3_art", "tv_jatte_sunrise", "tv_kiss_scream", "tv_venus_watch", "study_sh_1"]:
+        r = json.load(open(f"{d}/{name}.json"))
+        L, fades, half = r["labels"], [], []
+        for p in r["paths"]:
+            deg, n, i, j = np.array(p["deg"]), np.array(p["ncc"]), p["from"], p["to"]
+            half.append(float(n[np.argmin(abs(deg - p["total_deg"] / 2))].max()))
+            for col, other, dist in ((i, j, deg), (j, i, p["total_deg"] - deg)):
+                order = np.argsort(dist)
+                below = n[order, col] <= ceil
+                fades.append({"painting": L[col], "toward": L[other],
+                              "deg": round(float(dist[order][np.argmax(below)])) if below.any() else None})
+        res["scenes"][name] = {"at_spots": [r["at_spots"][k][k] for k in range(len(L))], "fade_deg": fades,
+                               "best_halfway": max(half)}
+        print(name, "| at spots", " ".join(f"{x:.2f}" for x in res["scenes"][name]["at_spots"]),
+              "| fades after", ", ".join(f"{f['painting'][:18]}->{f['toward'][:12]} {f['deg']}" for f in fades),
+              f"| best halfway {max(half):.2f}")
+    json.dump(res, open(out_json, "w"), indent=1)
+
+
+def _tiles(sheet, row, n, tile=600):
+    """The first n tiles of a multi_view.py contact sheet row (tiles are `tile` px squares)."""
+    from PIL import Image
+    im = Image.open(sheet).convert("RGB")
+    return [im.crop((k * tile, row * tile, (k + 1) * tile, (row + 1) * tile)) for k in range(n)]
+
+
+def _row(tiles, width):
+    from PIL import Image
+    h = round(width / len(tiles))
+    out = Image.new("RGB", (width, h))
+    for k, t in enumerate(tiles):
+        out.paste(t.resize((h, h), Image.LANCZOS), (k * h, 0))
+    return out
+
+
+def _stack(rows, out):
+    from PIL import Image
+    im = Image.new("RGB", (rows[0].width, sum(r.height for r in rows)))
+    y = 0
+    for r in rows:
+        im.paste(r, (0, y))
+        y += r.height
+    im.save(out, quality=88)
+
+
+def sh_rows(sh0_sheet, sh1_sheet, out, width=1800):
+    """Fig 7: SH-0 targets and spots; SH-0 in-between views; the same views of the SH-1 cloud."""
+    _stack([_row(_tiles(sh0_sheet, 0, 4), width), _row(_tiles(sh0_sheet, 1, 6), width),
+            _row(_tiles(sh1_sheet, 1, 6), width)], out)
+
+
+def strip(strip_png, keep, out, width=1500):
+    """Fig 9: chosen panels (0-based) of an eval_between.py strip."""
+    from PIL import Image
+    im = Image.open(strip_png).convert("RGB")
+    t = im.height
+    _stack([_row([im.crop((k * t, 0, (k + 1) * t, t)) for k in keep], width)], out)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -172,6 +237,18 @@ if __name__ == "__main__":
     rp = sub.add_parser("reveal_paintings")
     rp.add_argument("dir")
     rp.add_argument("--out", required=True)
+    bt = sub.add_parser("between")
+    bt.add_argument("dir")
+    bt.add_argument("--chance", required=True)
+    bt.add_argument("--out", required=True)
+    sr = sub.add_parser("sh_rows")
+    sr.add_argument("sh0_sheet")
+    sr.add_argument("sh1_sheet")
+    sr.add_argument("--out", required=True)
+    sp = sub.add_parser("strip")
+    sp.add_argument("strip_png")
+    sp.add_argument("--keep", type=int, nargs="+", required=True)
+    sp.add_argument("--out", required=True)
     a = ap.parse_args()
     if a.cmd == "reveal":
         reveal(a.paths, a.labels or a.paths, a.out)
@@ -179,3 +256,9 @@ if __name__ == "__main__":
         reveal_paintings(a.dir, a.out)
     elif a.cmd == "studies":
         studies(a.dir, a.out)
+    elif a.cmd == "between":
+        between(a.dir, a.chance, a.out)
+    elif a.cmd == "sh_rows":
+        sh_rows(a.sh0_sheet, a.sh1_sheet, a.out)
+    elif a.cmd == "strip":
+        strip(a.strip_png, a.keep, a.out)
