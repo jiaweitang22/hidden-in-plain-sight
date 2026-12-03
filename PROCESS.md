@@ -259,3 +259,11 @@ method, numbered method steps, insights as bold claim sentences next to their ev
   paintings was the goal from the start) and fixed them before commit.
 
 **Open.** The byline is empty until the team's four names are added.
+- Later the same day (user's request): trimmed technical detail. Three display equations (ray, masked NCC, hull
+  condition) became sentences; only parallax and the degree-1 colour model stay as equations. Cut the Pair I contact
+  sheet (it repeated the Trio's), the reveal-zone table (the chart and two quoted numbers carry it), the Mip-Splatting
+  detail, and the Wire Art and ComplicitSplat rows of the borrowed table. Removed the sentence pointing readers to
+  PROCESS.md and the git history. About 4,000 words in total; the read-time label went from 17 to 16 minutes.
+- Same day, after checking each section against the course instructions (user's request): the budget study became
+  one sentence in the studies section ("500k specks is the knee"); its table is gone. Every other section maps to a
+  line of the instructions and stays.
