@@ -434,3 +434,18 @@ spot (same view). Preview: all images load, 14 KaTeX formulas, no errors, all an
 **Result.** 4,014 → 3,486 counted words, 17 → 15 min. The plan's estimate (about 2,860, 12 min) was wrong: tables,
 captions and credits alone are about 800 words, and they were kept. Getting to 12 min would mean cutting content
 (for example the reveal-zone section or a study), which was not agreed.
+
+## 2026-12-03 — Entry 16: cut what the rubric does not ask for (user's request)
+
+**Why.** The user: keep what the course rubric needs (problem, method and data, insights, prior work, honest
+limits), not what it does not ask for.
+
+**Cut.** The capacity and separation study tables (Fig 9 and Fig 10 stay; the text now gives the ranges: 0.988 with
+one painting to 0.88–0.93 with four at degree 1; 0.967 · 0.948 at 90° to 0.929 · 0.901 at 15°). The reveal-zone
+detail on the Wave and the untested billboard guess (the trade-off and the Pearl numbers stay). The Mip-Splatting
+rationale (the credit stays). The file-size limitation. A repeated "degree 2 adds less than 0.01" (in the table).
+
+**Kept on purpose.** Prior-work table, data section, every caveat and every figure, the agents paragraph unchanged.
+
+**Result.** 3,486 → 3,332 counted words, 15 → 14 min. Preview: images load, 14 KaTeX formulas, no errors, anchors
+resolve.
