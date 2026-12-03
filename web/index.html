@@ -172,7 +172,7 @@
 
   <section class="col">
     <h3>2. Keep the specks small</h3>
-    <p><strong>Judge an illusion by the views you don&rsquo;t supervise.</strong> Our very first fit supervised only the secret view, and the optimiser did the lazy thing: it grew the Gaussians large and opaque. Big flat blobs fill a coherent cone of space, so the side views showed a smeared copy of the picture instead of noise. The secret view was perfect, and the illusion was broken.</p>
+    <p><strong>Judge an illusion by the views you don&rsquo;t supervise.</strong> Our very first fit supervised only the secret view, and the optimiser did the lazy thing: it grew the Gaussians large and opaque. Big flat blobs fill a coherent cone of space, so the side views showed a smeared copy of the picture instead of noise. The secret view was perfect; the illusion was broken.</p>
     <p>The fix is to bound each speck&rsquo;s size in secret-view pixels at its own depth: a standard deviation of \(s = \sigma z / f\) with \(0.4 \le \sigma \le 1.5\) pixels. A far speck can be physically larger than a near one, but from the secret spot every speck covers about one pixel. The lower bound follows <a href="https://arxiv.org/abs/2311.16493">Mip-Splatting</a>: a speck much smaller than a pixel is drawn mostly as the renderer&rsquo;s fixed blur, so it looks different at every screen size.</p>
 
     <h3>3. Fit the colours, never the positions</h3>
@@ -260,7 +260,7 @@
         </tbody>
       </table>
     </div>
-    <p>The <i>Birth of Venus</i> lasts 26&deg;. The clearest exception is the Trio&rsquo;s <i>Pearl Earring</i> (Fig&nbsp;6). Our untested guess: that walk smears the portrait vertically, along its own long vertical shapes.</p>
+    <p>The <i>Birth of Venus</i> lasts 26&deg;. The clearest exception is the Trio&rsquo;s <i>Pearl Earring</i> (Fig&nbsp;6). Our untested guess: the walk toward the <i>Wave</i> smears the portrait vertically, along its own long vertical shapes.</p>
   </section>
 
   <figure class="fig col-wide">
@@ -283,7 +283,7 @@
   <!-- ============================== STUDIES ============================== -->
   <section id="studies" class="col">
     <h2>How far it goes: three studies</h2>
-    <p>Each study changes one thing from the same baseline: <i>The Great Wave</i> and <i>The Starry Night</i>, 500k sampled specks, SH degree 1, 1000 steps. Each setting is a single training run, so differences under about 0.01 may be noise.</p>
+    <p>Each study changes one thing from one baseline: <i>The Great Wave</i> and <i>The Starry Night</i>, 500k sampled specks, SH degree 1, 1000 steps. Each setting is a single training run, so differences under about 0.01 may be noise.</p>
 
     <h3>1. One colour shows the paintings; view-dependent colour stops the giveaway</h3>
     <p>At SH degree 0 a speck has one colour from every direction, so every speck the two paintings share has to compromise.</p>
@@ -299,7 +299,7 @@
     <p>That surprised us. <strong>At the spots, one colour per speck already works</strong>: both paintings are recognisable, and the visible damage is a strip along one edge of each. The real difference is <em>between</em> the spots. The one-colour cloud reads as a block painted with the <i>Wave</i>&rsquo;s cream on one side and the <i>Starry Night</i>&rsquo;s blue on the other, which gives the trick away much as the tube did. With degree 1, the same views of the same pair are mostly noise (bottom row; no painting scores above 0.31). Degree 1 removes the seam, not the wave&rsquo;s smear at 20&deg; (both rows show it); the seam we judged by eye. Degree 2 adds less than 0.01 at the spots.</p>
 
     <h3>2. Four paintings fit, against our prediction</h3>
-    <p>Same budget, one to four paintings: front, side, back and top. Counting &ldquo;three directional terms&rdquo;, we predicted degree 1 would break at four, so the four-painting cloud also runs at degree 2.</p>
+    <p>One to four paintings: front, side, back, top. Counting &ldquo;three directional terms&rdquo;, we predicted degree 1 would break at four, so the four-painting cloud also runs at degree 2.</p>
     <div class="table-wrap">
       <table class="data">
         <thead><tr><th>Paintings</th><th>1</th><th>2</th><th>3</th><th>4 (SH 1)</th><th>4 (SH 2)</th></tr></thead>
@@ -309,7 +309,7 @@
       </table>
     </div>
     <figure class="fig col-wide" id="fig-capacity"><img src="media/study_capacity.png" alt="Scatter plot: mean SSIM per spot falls from 0.99 with one painting to about 0.91 with four; SH degree 2 lifts the four-painting cloud by about 0.01." loading="lazy"><figcaption><b class="fig-label">Fig 9.</b> Each extra painting costs about 0.02&ndash;0.03 SSIM per spot at a fixed budget of 500k specks, with no cliff at four.</figcaption></figure>
-    <p>The cliff never came; the weakest spot of the four (the back) still scores 0.88. The algebra shows why it is possible. Four cameras give four equations in the four unknowns \(a, \mathbf{g}\): exactly determined, and solvable unless the tips of the four viewing directions lie in one plane (as four spots at the same height would). Our prediction had counted the three directional terms and forgotten the base colour. Degree 2 adds only about 0.01, so colour is probably not the main limit on the slope that remains; coverage also slips, from 0.999 to about 0.98, as more paintings share the budget.</p>
+    <p>The cliff never came; the weakest spot of the four (the back) still scores 0.88. The algebra shows why it is possible. Four cameras give four equations in the four unknowns \(a, \mathbf{g}\): exactly determined, and solvable unless the tips of the four viewing directions lie in one plane (as four spots at the same height would). We had forgotten the base colour. Degree 2 adds only about 0.01, so colour is probably not the main limit on the slope that remains; coverage also slips, from 0.999 to about 0.98, as more paintings share the budget.</p>
 
     <h3>3. Spots can be 15&deg; apart</h3>
     <p>Moving the second spot closer asks each speck to show two different colours toward two nearly identical directions.</p>
@@ -324,7 +324,7 @@
     <p>Both paintings stay above 0.90 even 15&deg; apart. Between the spots, they overlap:</p>
     <figure class="fig col-wide">
       <div class="dark scroller"><img class="sheet" src="media/separation_15_between.jpg" width="1500" height="375" loading="lazy" alt="Four renders: The Great Wave at its spot; halfway to the next spot, the wave's dark curve and the Starry Night's cypress faintly overlaid; The Starry Night at its spot 15 degrees away; 20 degrees round, a blurred Starry Night still visible."></div>
-      <figcaption><b class="fig-label">Fig 10.</b> Spots 15&deg; apart (the study cloud, retrained with the same settings). From left: the <i>Wave</i> at its spot; halfway, 7.5&deg; round, a double exposure of both (each scores about 0.3, at chance, yet both are visible); the <i>Starry Night</i> at its spot; 20&deg; round, 5&deg; past it, a blurred <i>Starry Night</i> (0.46).</figcaption>
+      <figcaption><b class="fig-label">Fig 10.</b> Spots 15&deg; apart (the study cloud, retrained with the same settings). From left: the <i>Wave</i> at its spot; halfway, 7.5&deg; round, a double exposure of both (the <i>Wave</i> scores 0.31, at chance yet visible; the <i>Starry Night</i> 0.33); the <i>Starry Night</i> at its spot; 20&deg; round, 5&deg; past it, a blurred <i>Starry Night</i> (0.46).</figcaption>
     </figure>
 
     <p>One last knob, the speck budget: <strong>500k specks is the knee.</strong> With fewer, the 1.5-pixel size cap leaves holes (at 250k, coverage drops to 0.96 and SSIM to 0.89 &middot; 0.85); doubling to 1M gains only 0.02&ndash;0.03, for a file twice the size.</p>
@@ -333,7 +333,7 @@
   <!-- ============================== REVEAL ZONE ============================== -->
   <section id="zone" class="col">
     <h2>How far you can wander</h2>
-    <p>Requirement 3 was <em>findable</em>: how far can you step from the spot and still recognise the painting? We call that the <strong>reveal zone</strong>. <a href="https://arxiv.org/abs/2412.09625">Illusion3D</a> makes illusions robust by jittering the camera during optimisation, and we borrowed the idea: at each step the secret camera moves by a random offset whose radius ramps from 0 to 0.3 units (3% of the viewing distance) over the first half of training.</p>
+    <p>Requirement 3 was <em>findable</em>: how far can you step from the spot and still recognise the painting? That is the <strong>reveal zone</strong>. <a href="https://arxiv.org/abs/2412.09625">Illusion3D</a> makes illusions robust by jittering the camera during optimisation, and we borrowed the idea: at each step the secret camera moves by a random offset whose radius ramps from 0 to 0.3 units (3% of the viewing distance) over the first half of training.</p>
   </section>
 
   <figure class="fig col-wide light" id="reveal-figure">
@@ -342,7 +342,7 @@
   </figure>
 
   <section class="col">
-    <p><strong>The price is sharpness.</strong> At a 5% step, jitter takes the <i>Pearl Earring</i> from 0.77 to 0.98. At its spot the portrait stays just as recognisable (0.996 to 0.992) but turns visibly softer: SSIM falls from 0.97 to 0.63. Hokusai&rsquo;s fine spray and lettering suffer more (recognisability 0.98 to 0.89, SSIM 0.95 to 0.54), probably because detail that small cannot survive a camera that will not hold still.</p>
+    <p><strong>The price is sharpness.</strong> At a 5% step, jitter takes the <i>Pearl Earring</i> from 0.77 to 0.98. At its spot the portrait stays just as recognisable (0.996 to 0.992) but turns visibly softer: SSIM falls from 0.97 to 0.63. Hokusai&rsquo;s fine spray suffers more (recognisability 0.98 to 0.89, SSIM 0.95 to 0.54), probably because detail that small cannot survive a camera that will not hold still.</p>
     <p><strong>Jitter trades surprise for discoverability.</strong> The jittered <i>Pearl Earring</i> still scores 0.40 from 60&deg; away, above anything two unrelated paintings reach, where the sharp one scores 0.11: the painting is no longer well hidden. We think the optimiser fades out the specks that move most under the wobble, flattening the cloud towards a billboard, but we did not test it. The gallery therefore uses sharp clouds, which are both crisper and better hidden, and makes them findable another way, with a warmer/colder meter and a &ldquo;show me&rdquo; button.</p>
   </section>
 

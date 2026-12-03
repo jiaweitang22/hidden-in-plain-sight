@@ -382,12 +382,13 @@ and the three GPU checks of entry 13. Those checks were already done and committ
 nothing was rerun. The `hips` Colab session was confirmed stopped (`colab ls`: no active sessions).
 
 **Checked (CPU, against `results/`).** Every number in the article against `web/scenes/*/scene.json`,
-`results/study/*/scene.json` and `results/between/*.json`: all match. No painting climbs back above chance (0.32)
+`results/study/*/scene.json`, `results/between/*.json` (including `ncc_calibration.json`'s shifted-copy range) and
+`results/vm_eval/` (reveal curves and the jitter SSIMs): all match. No painting climbs back above chance (0.32)
 after its first fade on any path, up to the halfway point (so "fades after X°" is not hiding a rebound).
 
 **Found (wording that went past the evidence).**
 - The article treated a chance score as "gone", but two of its own figures show otherwise: Fig 5's first view shows
-  the wave's smear yet scores 0.13, and Fig 9's halfway view (now Fig 10) is a visible double exposure at 0.31 / 0.33.
+  the wave's smear yet scores 0.13, and Fig 9's halfway view (now Fig 10) is a visible double exposure with the Wave at 0.31 (chance) and the Starry Night at 0.33.
   The data section now says chance is not the same as invisible; both captions give the score; the limitation cites the
   0.13.
 - "Most paintings vanish within a few degrees; one lingers": fades are 2° to 17° except Venus (26°) and the Pearl
@@ -410,7 +411,7 @@ after its first fade on any path, up to the halfway point (so "fades after X°" 
 `hips.figures strip`): the lingering Pearl Earring at 0°–40°, replacing the prose that described it. Later figures
 renumbered. Cuts to pay for it: repeated scene list, the "What we learned" parentheticals (each repeats a section),
 repeated SSIM definition, Fig 11 axis description, repeated credits and tools text, a repeated Mona Lisa SSIM.
-Length: page.js count now gives 17 min (was 18).
+Length: 4,089 → 4,014 counted words (page.js method), 18 → 17 min.
 
 **Open.** The byline names one author while the text says "we". The "Working with coding agents" paragraph says the
 team caught the four-paintings explanation by checking the equations; the log credits agent reviewers with several
