@@ -80,6 +80,7 @@ Figures and tour video (the tour renders with gsplat, so it runs on the GPU):
 .venv/bin/python -m hips.figures between results/between --chance results/between/ncc_calibration.json --out results/between/summary.json
 .venv/bin/python -m hips.figures sh_rows results/study/sh_0/sheet.png results/study/sh_1/sheet.png --out web/media/sh0_sh1_between.jpg
 .venv/bin/python -m hips.figures strip results/between/study_sep_15_strip.png --keep 0 2 4 5 --out web/media/separation_15_between.jpg
+.venv/bin/python -m hips.figures strip results/between/mv3_art_strip.png --keep 0 1 2 3 4 --out web/media/pearl_ghost.jpg
 python -m hips.tour_video --scene /content/out/mv3_art --out /content/out/tour_mv3_art
 ```
 

@@ -374,3 +374,45 @@ silently failed).
 
 **Open.** The byline names one author while the text says "we". "Gone" is still judged by NCC, not by people.
 `web/media/sh0_edges.jpg` and `separation_15.jpg` are no longer referenced.
+
+## 2026-12-03 — Entry 14: fifth review (wording against the measurements), no new GPU runs
+
+**Why.** The user asked for another review by the course rubric, with readability in the style of the Osmani post,
+and the three GPU checks of entry 13. Those checks were already done and committed in entry 13 (commit 8501668), so
+nothing was rerun. The `hips` Colab session was confirmed stopped (`colab ls`: no active sessions).
+
+**Checked (CPU, against `results/`).** Every number in the article against `web/scenes/*/scene.json`,
+`results/study/*/scene.json` and `results/between/*.json`: all match. No painting climbs back above chance (0.32)
+after its first fade on any path, up to the halfway point (so "fades after X°" is not hiding a rebound).
+
+**Found (wording that went past the evidence).**
+- The article treated a chance score as "gone", but two of its own figures show otherwise: Fig 5's first view shows
+  the wave's smear yet scores 0.13, and Fig 9's halfway view (now Fig 10) is a visible double exposure at 0.31 / 0.33.
+  The data section now says chance is not the same as invisible; both captions give the score; the limitation cites the
+  0.13.
+- "Most paintings vanish within a few degrees; one lingers": fades are 2° to 17° except Venus (26°) and the Pearl
+  Earring (43°). Intro, Results and "What we learned" now say 2° to 17°, two linger.
+- The Pearl Earring sentence conflated two views: halfway (40°, 0.33) and Fig 5's fifth view (35°, 0.35). Both are now
+  named separately.
+- Step 6 explained the in-between noise by "neighbouring specks come from unrelated parts of the paintings", but the
+  one-colour cloud has the same placement and shows a two-tone block, not noise. Now: what we see, and "we have not
+  tested why".
+- Fig 7 (now Fig 8) "one colour per speck hides nothing" overstated: the degree-0 in-between views show no painting,
+  they show a seam. Both rows also show the wave's 20° smear. Caption and heading now say one colour gives the trick
+  away; the text says degree 1 removes the seam (judged by eye; no SH-0 between-spots score exists) and that no
+  painting scores above 0.31 in the degree-1 views (`results/between/study_sh_1.json`).
+- Softened untested causes: "the algebra explains why" four fit (it shows it is possible), "mostly not a colour limit",
+  and the jitter blur reason ("probably").
+- Readability: "cones" (never defined) replaced; "masked-NCC" (never named in the article) → "recognisability score";
+  "What we borrowed" now leads with what is ours.
+
+**Decisions.** New Fig 6 (`web/media/pearl_ghost.jpg`, from the existing `results/between/mv3_art_strip.png` via
+`hips.figures strip`): the lingering Pearl Earring at 0°–40°, replacing the prose that described it. Later figures
+renumbered. Cuts to pay for it: repeated scene list, the "What we learned" parentheticals (each repeats a section),
+repeated SSIM definition, Fig 11 axis description, repeated credits and tools text, a repeated Mona Lisa SSIM.
+Length: page.js count now gives 17 min (was 18).
+
+**Open.** The byline names one author while the text says "we". The "Working with coding agents" paragraph says the
+team caught the four-paintings explanation by checking the equations; the log credits agent reviewers with several
+catches, so the user should confirm that sentence. An SH-0 between-spots score was not run (NCC measures a painting,
+not a seam, so it may not separate a two-tone block from noise).
