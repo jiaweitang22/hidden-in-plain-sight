@@ -1,6 +1,6 @@
 # Hidden in Plain Sight: Anamorphic Gaussian Splats
 
-CS180/280A Fall 2026 final project. Live site: https://jiaweitang22.github.io/hidden-in-plain-sight/
+CS180/280A Fall 2026 final project by Jiawei Tang, Mohul Shukla, Rushil Saraf and Saksham Jain. Live site: https://jiaweitang22.github.io/hidden-in-plain-sight/
 
 Famous paintings hidden inside 3D clouds of coloured specks (Gaussian splats). From almost every angle a
 cloud is colourful noise. From one secret spot, the specks line up into a painting, and a single cloud can

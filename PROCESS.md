@@ -451,3 +451,5 @@ rationale (the credit stays). The file-size limitation. A repeated "degree 2 add
 resolve.
 - Later the same day (user's request): restored the sentence explaining why the size cap scales with depth ("a far
   speck can be physically larger … covers about one pixel"). Back to 15 min.
+- Same day (user's request): byline and README now name the whole team: Jiawei Tang, Mohul Shukla, Rushil Saraf and
+  Saksham Jain. This closes the open "one author vs. 'we'" item.
