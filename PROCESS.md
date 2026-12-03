@@ -231,3 +231,31 @@ right one is that the four direction tips must not lie in one plane.
   (sessionStorage) and a refresh forgets them; the "Hide found paintings again" button is gone.
 - User's request: only laptop-size layout matters; phone layout is not a goal.
 - Deck: gallery link filled; the capacity speaker note now matches the corrected explanation (entry 8).
+
+## 2026-12-03 — Entry 10: article rewritten in a problem–method–data–insight structure
+
+**Why.** The course asks the CS180 deliverable to explain "the problem, the methodology and data, and any unique
+insights". The user asked for the article to read like a clear engineering blog post they liked (Addy Osmani's
+code-review post on claude.dev): results stated up front, the problem and how success is measured before the
+method, numbered method steps, insights as bold claim sentences next to their evidence, and numbered figures.
+
+**Changed.**
+- New order: intro with the results in the first paragraphs → the problem (four requirements, prior-work table) →
+  a new "The data, and how we measure" section (the ten paintings, crops, why masterpieces; SSIM, coverage and
+  masked NCC defined once) → step one (three numbered steps) → "The turn: rows stay rows" as its own section →
+  step two (four more steps) → results → four studies, each headed by its finding → reveal zone (moved after the
+  studies; it measures single-painting clouds) → what we learned → borrowed → limitations.
+- Figures numbered (Fig 1–10) with captions that state the takeaway.
+- Cut: the "first version" Wave + Starry Night row and its contact sheet (no result file backs its 306k / 0.98
+  numbers), the budget chart (its table stays), the hull-sampling ball radius, the loss as a displayed equation.
+  `web/media/wave_starry_v1.jpg` and `study_budget.png` are no longer referenced.
+- Fixed: "SSIM 0.95 or better at every spot" (two Trio spots are 0.948 / 0.947) now gives the exact range, 0.947 to 0.985.
+- Limitations no longer promise darker gaps or NCC curves for multi-painting clouds; both stay as limitations.
+- Length: 4,412 → about 4,150 words in total (about 3,400 of them prose outside tables). The page is about as
+  tall as before. No new measured numbers; every remaining number matches the result files (numbers in the old and
+  new page diffed).
+- A second review caught overclaims introduced by the rewrite ("every number comes from 768×768 renders"; the
+  reveal-zone renders default to 512 px; "never all" for prior work; the problem section implying several
+  paintings was the goal from the start) and fixed them before commit.
+
+**Open.** The byline is empty until the team's four names are added.

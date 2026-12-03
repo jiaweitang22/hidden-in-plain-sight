@@ -512,6 +512,10 @@ footer.site a { color: var(--ink-dim); }
 .diagram-card .btn:hover { border-color: var(--ink); }
 .diagram-note { font-size: 14px; line-height: 1.55; color: var(--ink-faint); margin: 18px 0 0; }
 
+/* Figure numbers ("Fig 3.") at the start of a caption, and the course/date line under the title. */
+.fig-label { font-weight: 600; color: var(--ink-dim); margin-right: 0.25em; }
+.post-meta { font-family: var(--sans); font-size: 14px; color: var(--ink-faint); margin: -12px 0 8px; }
+
 
 /* ---------- wide screens: sidebar contents, wider figures, margin notes ---------- */
 @media (min-width: 1200px) {
