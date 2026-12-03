@@ -417,3 +417,20 @@ Length: 4,089 → 4,014 counted words (page.js method), 18 → 17 min.
 team caught the four-paintings explanation by checking the equations; the log credits agent reviewers with several
 catches, so the user should confirm that sentence. An SH-0 between-spots score was not run (NCC measures a painting,
 not a seam, so it may not separate a two-tone block from noise).
+
+## 2026-12-03 — Entry 15: conciseness pass (user's request)
+
+**Why.** The user found the article too long ("nearly 20 minutes"). Plan agreed: cut prose, keep every measured
+number, caveat and figure, and leave the "Working with coding agents" paragraph as it is (user's decision).
+
+**Changed.** Sentences tightened in every section; step 2 and 3 of the method merged (steps now 1–6, the
+cross-reference updated); the lenticular-print row of the prior-work table dropped; reveal-zone findings merged into
+one paragraph; captions shortened. No claim was strengthened.
+
+**Checked.** Numbers diffed between the old and new article text (every number in `p, li, h2, h3, blockquote,
+figcaption, td`): none lost except step numbers and Fig 10's "20° round", which is now said as "5° past" the second
+spot (same view). Preview: all images load, 14 KaTeX formulas, no errors, all anchors resolve.
+
+**Result.** 4,014 → 3,486 counted words, 17 → 15 min. The plan's estimate (about 2,860, 12 min) was wrong: tables,
+captions and credits alone are about 800 words, and they were kept. Getting to 12 min would mean cutting content
+(for example the reveal-zone section or a study), which was not agreed.
