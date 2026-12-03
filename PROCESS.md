@@ -297,3 +297,28 @@ round of fixes: 84/100, upper-middle near the line. Both scored credibility (nev
 carving) and a GS-Hider line (hidden data in 3DGS needing a decoder, vs. ours needing only a place to stand). The
 timeline became two sentences. Kept as a limitation, not fixed: "noise in between" for multi-painting clouds is judged
 by eye, not measured (needs a GPU run of `hips/eval_reveal.py` on `mv3_art`).
+
+## 2026-12-03 — Entry 12: third fresh-eyes grade (live site), mechanism claims
+
+**Tried.** A third independent Opus reviewer graded the live site: 85/100, upper-middle, just below the top bucket.
+All numbers it traced (20+) matched; the deductions were mechanism and caption claims.
+
+**Found and checked against the code.**
+- No carving happens with these targets. `load_target` converts the full-frame RGB paintings to RGBA with alpha 1
+  everywhere, so the "on ink" test in `multi_view.sample` passes anywhere inside the frame; the hull is just the
+  part of the ball that every camera can see. "The carving does most of the work" (entry 11) was wrong.
+- The SH-0 study's in-between row (`results/study/sh_0/sheet.png`, same six angles as Fig 5) is a two-tone block,
+  cream on the Wave side and blue on the Starry Night side, split by a seam; the SH-1 Trio at those angles is mostly
+  noise. So one colour per speck is nearly enough at the spots, and view-dependent colour is what hides the paintings
+  in between. Fig 7 now shows both rows. (The comparison is across clouds: SH-0 pair vs SH-1 trio.)
+- The "half the SSIM loss in the edge strip" figure (entry 11) was measured on the 600 px sheet and does not reconcile
+  with the 768 px table; replaced by a plain description.
+- Fig 9 claimed one painting dissolves into the next at 15°, but nothing is rendered between the spots; the 20° view is
+  5° past the second spot. Caption now says only what the renders show.
+- Prior work: CLOAK (Hull et al., CVPR 2025 workshop, arXiv 2506.00280) uses view-dependent Gaussian appearance to
+  plant content visible only from some viewpoints; StealthAttack (Ke et al., ICCV 2025, arXiv 2510.02314) injects
+  Gaussians for view-specific illusions. Both cited; the article no longer implies the SH-hiding idea is new.
+- Nit: specks come from pixels sampled at random, not one per pixel.
+
+**Open.** Unchanged: "noise in between" for multi-painting clouds is judged by eye (needs a GPU run). The byline names
+one author while the text says "we".
