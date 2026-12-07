@@ -542,3 +542,12 @@ with its claim. Preview: no console errors, no broken anchors or images, no raw 
   of these"). Re-read the rendered second half; checked the live site in a browser (scene notes on their own line,
   images and live viewer load, no console errors). The brush-stroke files were moved to the Trash at the user's
   request; `results/strokes/` (ignored by git) is still on disk.
+- Cold review (user's request): a fresh agent given only the course PDF and the live site graded it 86/100, top
+  bucket (lower half), and marked every final-report requirement met. The user chose three consistency fixes from
+  its list and to stop after them: "most fade to chance within 17°; two last much longer" (was "two linger", but four
+  walks last 16° or more); the data section says the recognisability score checks the pattern of light and dark, so
+  it can disagree with SSIM (Impression, Sunrise: SSIM 0.96, score 0.85); Fig 11 says the jittered Pearl Earring
+  keeps a 0.99 score while its SSIM falls to 0.63 (probably blur, which the score largely forgives). Numbers checked
+  against `results/vm_eval/eval_a3_pearl_earring{,_jit}/reveal.json` and `results/between/summary.json`. Cut to hold
+  15 min: repeats in the 3DGS paragraph, "What we borrowed", Results and the Fig 5 caption. Gallery (user's request):
+  "How it works" removed from the header; it opened the same article as "About the project".
