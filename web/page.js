@@ -1,25 +1,10 @@
-// Hidden in Plain Sight: enhancements for the write-up article. No dependencies besides
-// KaTeX (loaded from a CDN in index.html). Renders the equations, keeps the reading time
-// honest, shows reading progress, highlights the current section in the contents, swaps in
+// Hidden in Plain Sight: enhancements for the write-up article. No dependencies. Keeps the
+// reading time honest, shows reading progress, highlights the current section in the contents, swaps in
 // the hero video when one is supplied, loads the live viewer on request, and drives the
 // "rays and random depth" diagram.
 
 (() => {
   "use strict";
-
-  // ---------- equations (KaTeX auto-render; scripts are deferred, so they are ready here) ----------
-  function renderMath() {
-    if (!window.renderMathInElement) return false;
-    window.renderMathInElement(document.querySelector("article") || document.body, {
-      delimiters: [
-        { left: "\\[", right: "\\]", display: true },
-        { left: "\\(", right: "\\)", display: false },
-      ],
-      throwOnError: false,
-    });
-    return true;
-  }
-  if (!renderMath()) window.addEventListener("load", renderMath, { once: true });
 
   // ---------- reading time from the word count (about 230 words a minute) ----------
   const rt = document.getElementById("read-time");

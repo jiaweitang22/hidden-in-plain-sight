@@ -473,3 +473,65 @@ and framing.
 
 **Not done.** The "caught it numerically" sentence stays (user's decision; the check was ad hoc, entry 11). No SH-0
 between-spots run; no human recognition test. Length 3,412 counted words, 15 min.
+
+## 2026-12-07 — Entry 18: ideas over numbers (user's request)
+
+**Why.** The user wanted the write-up to focus "on impact and high level technical ideas more, rather than get caught
+up in exact equations and numbers". Rule for the pass: demote, don't delete. Ideas stay in the prose; evidence stays
+in the tables and captions.
+
+**Changed.**
+- The intro states the results in words ("nearly as sharp as the original"; most paintings dissolve within a few steps,
+  two linger); the exact SSIM and fade ranges are in the results tables.
+- No equations left. Parallax is explained in words (the train-window analogy), the speck size cap in words, and
+  degree-1 SH as "a base colour plus a tilt": four numbers per colour channel, one requirement per camera. Study 2 keeps
+  that four-unknowns argument in words, so the agents paragraph's "four-equation system" still has its referent.
+  KaTeX is no longer loaded.
+- Training recipes (loss weights, step counts, resolutions, the size bounds, hull sampling) left the prose; step
+  counts stay in the figure captions where a study depends on them.
+- Numbers moved from prose to captions: capacity (0.988 → 0.88–0.93, degree 2 adds ~0.01) to Fig 9; separation SSIMs
+  (0.929 · 0.901 vs 0.967 · 0.948) to Fig 10; jitter at a 5% step and at the spot to Fig 11.
+- Dropped with their claims: the NCC lower bound (−0.17), the eye drawing's SSIM 0.4 at 120°, the shifted-copy range
+  (now "still scores high"), the jitter radius schedule, coverage 0.999 → 0.98 (now "a few more pixels go uncovered").
+- Limitations: "fall to chance after 2° to 43°" became "some fade within a couple of degrees, one lasts over
+  40°". The gallery's 1500 fitting steps were dropped (they are in each `scene.json`).
+- New two-sentence close to "What we learned": rows stay rows is plain geometry, true of any picture built along
+  lines of sight; a colour tilt per speck, fitted to every view at once, lets one 3D object show several full-colour
+  paintings and stay mostly noise in between (shadows give silhouettes; hung objects keep one colour each).
+- A review of the pass caught four overreaches before showing it: "dissolve" for a chance score, "cannot do" against
+  the prior-work table, the limit being "not the colour model" (softened in entry 14), and SH left undefined. Fixed.
+- Second opinion (user's request): an improvement in readability, but modest; it does not touch what earlier reviews
+  took points off for, and "impact" is one paragraph near the end. Fixed from it: "sharp" for SSIM (now "a close copy",
+  "a little less exact"), "about half a million specks" (Solo keeps 379k), study 2 says "four equations" again (the
+  agents paragraph cites them), Fig 11 names the recognisability score.
+
+**Kept on purpose.** Every caveat (two paintings linger, chance is not invisible, the score misses smears, one
+training run per setting), all tables and figures, "What we borrowed", the agents paragraph.
+
+**Checked.** Old and new article diffed number by number; every removed number is in a table or caption or went
+with its claim. Preview: no console errors, no broken anchors or images, no raw math. Length 3,454 → about 3,500 words
+(counted over p, li, h2, h3, blockquote, figcaption and td, like `page.js`), still 15 min. Not committed.
+- Later the same day (user's feedback): the "·" between per-painting values was unclear and not good reporting.
+  Both results tables now have one row per painting, grouped by scene (the between-spots table one row per walk,
+  painting → spot, with the five Trio walks that were summarised as "3° to 16°" now listed separately: 9°, 7°, 16°, 3°, 8°). The SH table has a
+  column per painting; Fig 10's caption and the budget sentence name each painting's value. Painting order checked
+  against each `scene.json` (`secrets` labels, `params.targets`) and `results/between/summary.json`.
+- Same feedback: "The turn: rows stay rows" was not descriptive. The heading is now "The turn: from the side, the
+  painting smears into stripes"; the other two uses of the phrase say what it means.
+- Same day (user's request, agreeing with the second opinion that "impact" was only half done and asking the
+  advisor what to put in): the intro now says why it matters (artists have made one-viewpoint pictures for centuries
+  in paint and hung objects; ours are standard 3D files anyone can walk around in a browser) and what is new against
+  the prior-work table (hung objects: one or two pictures, one colour per object; Illusion3D: several full-colour
+  pictures as a texture on a shape, mostly generated; ours: several existing full-colour paintings in one cloud of
+  loose specks). Avoided "first", "only" and "cannot": the table's Illusion3D row already has 3D, several pictures and
+  full colour, and the mechanism is credited to CLOAK and StealthAttack. The closing paragraph's repeat of the
+  hung-object contrast was cut.
+- To hold 15 min (the per-painting table rows had pushed it to 16): intro's placement sentence folded into the
+  key-idea sentence; the "scored at every degree" sentence moved into the table caption; Fig 5's list of in-between
+  angles and Fig 6's repeat of the 35° ghost cut; step 6 shortened; the budget sentence keeps coverage 0.96 but drops
+  the 250k SSIMs and the 1M gain ("gains little"). 3,589 counted words (page.js method), 15 min.
+- Requirements review (user's request): the closing paragraph claimed hung-object sculptures read as bands from the
+  side; only our own cloud shows that. Now: the geometry holds for any picture built along lines of sight, which is
+  why our single-painting cloud reads as bands. Re-checked: number diff against HEAD (every dropped number moved to a
+  table or caption or went with its claim; new 3°, 7°, 8°, 9° from `results/between/summary.json`), Fig 2's slider
+  and snap button, Fig 7's live-viewer load, no console errors, 15 min.
