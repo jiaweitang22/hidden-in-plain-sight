@@ -29,7 +29,6 @@ for _m in (option_a, multi_view):
     _m.dev = "cpu"
 
 C0 = 0.28209479177387814
-RNG = np.random.default_rng(0)
 
 
 def _is_rotation(R, tol=1e-9):

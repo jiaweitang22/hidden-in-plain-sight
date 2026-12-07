@@ -53,9 +53,3 @@ def orbit(c2w: np.ndarray, pivot, yaw_deg: float, pitch_deg: float = 0.0, up=(0.
     out[:3, :3] = R @ c2w[:3, :3]
     out[:3, 3] = R @ (c2w[:3, 3] - pivot) + pivot
     return out
-
-
-def translate_local(c2w: np.ndarray, dx=0.0, dy=0.0, dz=0.0) -> np.ndarray:
-    out = c2w.copy()
-    out[:3, 3] += c2w[:3, :3] @ np.array([dx, dy, dz])
-    return out

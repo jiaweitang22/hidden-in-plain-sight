@@ -274,43 +274,6 @@ code { font-family: var(--mono); font-size: 0.8em; background: rgba(31, 30, 28, 
   color: var(--ink);
 }
 
-.callout {
-  margin: 36px 0 0;
-  display: flex;
-  align-items: center;
-  gap: 18px 28px;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 22px 26px;
-  background: var(--bg-raised);
-  border-radius: 18px;
-  box-shadow: var(--shadow-card);
-  font-family: var(--sans);
-}
-.callout > div { flex: 1 1 300px; }
-.callout p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-dim); }
-.callout p.callout-title { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
-.callout b { color: var(--ink); font-weight: 500; }
-
-/* margin notes: in the right margin on very wide screens, inline notes below that */
-.sidenote {
-  display: block;
-  margin: 0 0 1.25em;
-  padding: 2px 0 2px 14px;
-  border-left: 2px solid var(--accent);
-  font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink-dim);
-}
-.sn-num { display: block; font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.15; color: var(--ink); margin-bottom: 2px; font-variant-numeric: lining-nums; }
-.sn-num .katex { font-size: 0.8em; }
-
-/* equations */
-.math { margin: 26px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
-.katex { font-size: 1.04em; }
-.katex-display { margin: 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
-
 /* code */
 pre.code {
   margin: 26px 0;
@@ -348,21 +311,6 @@ pre.code .c { color: var(--ink-faint); }
 .fig.light img { width: 100%; height: auto; background: #fff; padding: 12px; border-radius: 16px; box-shadow: var(--shadow-card); }
 .scroller { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
 .sheet { min-width: 640px; }
-
-/* pending placeholder figures (fill in later; keep the ids) */
-.fig.pending { margin: 22px 0 8px; }
-.pending-box {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 7;
-  border-radius: 14px;
-  border: 1px dashed var(--line-strong);
-  background: repeating-linear-gradient(135deg, rgba(31, 30, 28, 0.035) 0 10px, transparent 10px 20px), #e9e7e2;
-  font-family: var(--sans);
-  font-size: 15px;
-  color: var(--ink-dim);
-}
-.fig.pending figcaption { text-align: left; }
 
 /* two cameras, one cloud */
 .two-view-art {
@@ -439,24 +387,12 @@ table.data th.grp small { display: block; font-size: 12.5px; font-weight: 400; c
 table.data.grouped td.p { color: var(--ink); white-space: normal; min-width: 0; }
 table.data.grouped tbody tr:last-child td { border-bottom: 1.5px solid var(--line-strong); }
 table.data.grouped td[rowspan] { border-bottom: 1.5px solid var(--line-strong); }
-table.data .tbd { color: var(--ink-faint); background: rgba(31, 30, 28, 0.045); font-style: italic; }
 table.prior td { white-space: normal; }
 table.prior td:first-child { min-width: 180px; width: 34%; }
 table.prior td:last-child { color: var(--ink-body); }
 
 table.prior tr.ours td { background: rgba(226, 103, 46, 0.07); color: var(--ink); }
 table.prior tr.ours td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
-
-/* ---------- timeline (how the idea evolved) ---------- */
-.timeline { list-style: none; counter-reset: step; padding: 0 !important; margin: 28px 0 36px; position: relative; }
-.timeline::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
-.timeline li { counter-increment: step; position: relative; padding: 0 0 22px 52px; margin: 0; }
-.timeline li::before { content: counter(step); position: absolute; left: 0; top: 1px; width: 32px; height: 32px; border-radius: 50%;
-  background: var(--label); border: 1.5px solid var(--line-strong); font-family: var(--sans); font-size: 14px; font-weight: 600;
-  color: var(--ink); display: grid; place-items: center; }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline strong { display: block; color: var(--ink); }
-.timeline .dec { font-style: normal; font-weight: 600; color: var(--accent-ink); }
 
 /* ---------- lists of lessons, credits ---------- */
 .lessons li { margin-bottom: 0.8em; }
@@ -522,7 +458,7 @@ footer.site a { color: var(--ink-dim); }
 .post-meta { font-family: var(--sans); font-size: 14px; color: var(--ink-faint); margin: -12px 0 8px; }
 
 
-/* ---------- wide screens: sidebar contents, wider figures, margin notes ---------- */
+/* ---------- wide screens: sidebar contents, wider figures ---------- */
 @media (min-width: 1200px) {
   :root { --col: 700px; --col-wide: 1100px; }
   body { font-size: 21px; }
@@ -561,17 +497,6 @@ footer.site a { color: var(--ink-dim); }
 @media (min-width: 1280px) {
   .breakout { margin-inline: -110px; }
 }
-@media (min-width: 1400px) {
-  .sidenote {
-    float: right;
-    clear: right;
-    width: 170px;
-    margin: 6px -194px 16px 0;
-    padding: 0 0 0 12px;
-    font-size: 13px;
-  }
-  .sn-num { font-size: 24px; }
-}
 @media (min-width: 721px) and (max-width: 1199px) {
   :root { --col-wide: 860px; }
 }
@@ -584,8 +509,6 @@ footer.site a { color: var(--ink-dim); }
   .post h3 { font-size: 21px; }
   .toc ol { columns: 1; }
   .pull { padding-left: 18px; margin: 32px 0; }
-  .callout { padding: 18px 18px; }
-  .callout .btn { width: 100%; justify-content: center; }
   .fig .dark { padding: 5px; border-radius: 12px; }
   .view { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .view-label b { display: inline; margin-right: 6px; }

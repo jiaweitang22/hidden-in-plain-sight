@@ -451,7 +451,6 @@ const upQuat = new THREE.Quaternion(); // scene up -> +Y
 const upQuatInv = new THREE.Quaternion();
 const _m4 = new THREE.Matrix4();
 const _v = new THREE.Vector3();
-const _q = new THREE.Quaternion();
 
 function lookQuat(pos, target, out) {
   _m4.lookAt(pos, target, camera.up); // same convention as Object3D.lookAt for cameras

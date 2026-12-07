@@ -1,6 +1,6 @@
 // Hidden in Plain Sight: catalogue of the public-domain paintings hidden in our scenes,
 // plus a small "which paintings has this visitor found" store.
-// Shared by the viewer (caption card, scene rail) and the write-up page (gallery cards).
+// Used by the viewer (caption card, scene rail).
 //
 // A scene.json secret is matched to an entry here by its "label", loosely: case,
 // punctuation, accents and a leading "the"/"a" are ignored, and each entry lists a few
