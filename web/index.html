@@ -83,8 +83,8 @@
   <!-- ============================== INTRO ============================== -->
   <section class="col">
     <p class="dropcap">Walk around the cloud in Fig&nbsp;1 and you see coloured noise. Stop at one exact spot and the noise snaps into <i>The Great Wave</i>. A quarter turn away, the same specks become <i>The Starry Night</i>; from above, <i>Girl with a Pearl Earring</i>.</p>
-    <p>Artists have made pictures that appear from only one place for centuries, in paint and in hung objects. Ours are standard 3D files, with no paint and no wires, and anyone can walk around them in a browser: our <a href="viewer.html">gallery</a> hides ten public-domain paintings in five such clouds. From its spot, every painting comes back as a close copy of the original. Take a few steps away and most of them fade to chance on our recognisability score, though two linger much further, and the score can miss a smear a person still sees.</p>
-    <p>Earlier work gets parts of this. Hung-object sculptures float in space but hold one or two pictures, with one fixed colour per object; <a href="https://arxiv.org/abs/2412.09625">Illusion3D</a> shows several full-colour pictures, but as a texture on a 3D shape, mostly generated from text prompts. <strong>Ours puts several existing full-colour paintings into one cloud of loose specks.</strong></p>
+    <p>Painters have made pictures that appear from only one place for centuries, and sculptors now do it with hung objects. Ours are standard 3D files, with no paint and no wires, and anyone can walk around them in a browser: our <a href="viewer.html">gallery</a> hides ten public-domain paintings in five such clouds. From its spot, every painting comes back as a close copy of the original. Take a few steps away and most of them fade to chance on our recognisability score, though two linger much further, and the score can miss a smear a person still sees.</p>
+    <p>Earlier work has pieces of this. Hung-object sculptures float in space but hold one or two pictures, with one fixed colour per object; <a href="https://arxiv.org/abs/2412.09625">Illusion3D</a> shows several full-colour pictures, but as a texture on a 3D shape, mostly generated from text prompts. <strong>Ours puts several existing full-colour paintings into one cloud of loose specks.</strong></p>
     <p>The key idea is old: <strong>let each speck show a different colour toward each camera</strong>, which Gaussian splats, the specks we build with, already support, and fit those colours to all the paintings at once. One colour per speck already makes the paintings appear; view-dependent colour is what stops the views in between from giving the trick away.</p>
   </section>
 
@@ -259,7 +259,7 @@
         </tbody>
         <tbody>
           <tr><th class="grp" scope="rowgroup" rowspan="2">Pair I</th><td class="p"><i>A Sunday on La Grande Jatte</i></td><td><i>Impression, Sunrise</i></td><td>17&deg;</td><td rowspan="2">0.15</td></tr>
-          <tr><td class="p"><i>Impression, Sunrise</i><small>scores only 0.85 at its own spot</small></td><td><i>A Sunday on La Grande Jatte</i></td><td>2&deg;</td></tr>
+          <tr><td class="p"><i>Impression, Sunrise</i><small>recognisability score only 0.85 at its own spot</small></td><td><i>A Sunday on La Grande Jatte</i></td><td>2&deg;</td></tr>
         </tbody>
         <tbody>
           <tr><th class="grp" scope="rowgroup" rowspan="2">Pair II</th><td class="p"><i>The Kiss</i></td><td><i>The Scream</i></td><td>4&deg;</td><td rowspan="2">0.04</td></tr>
@@ -344,7 +344,7 @@
   <section id="journey" class="col">
     <h2>What we learned</h2>
     <p>Every turn came from a result that looked wrong: a blob, a tube, a flattering metric, a prediction that four paintings would fail, and a claim we had judged only by eye (measuring it found two paintings that linger). The lesson: <strong>when a result looks wrong, find out why before patching it</strong>. The reason behind the tube became the project&rsquo;s central idea.</p>
-    <p>Two ideas carry beyond splats. <strong>The side-view stripes are plain geometry</strong>: when you step aside, any picture built from points along lines of sight mostly shuffles within its rows, which is why our single-painting cloud reads from the side as horizontal bands, not noise. And <strong>a colour tilt per speck, fitted to every view at once, lets one 3D object show several full-colour paintings</strong> and stay mostly noise in between.</p>
+    <p>Two ideas are worth keeping. <strong>The side-view stripes are plain geometry</strong>: when you step aside, any picture built from points along lines of sight mostly shuffles within its rows, which is why our single-painting cloud reads from the side as horizontal bands, not noise. And <strong>a colour tilt per speck, fitted to every view at once, lets one 3D object show several full-colour paintings</strong> and stay mostly noise in between.</p>
 
     <h3>Working with coding agents</h3>
     <p>We used coding agents for implementation: they wrote most of the code and ran the GPU experiments. The research decisions above were ours, each made by reading the renders ourselves, as were the recognisability score and the choice of studies. When an agent&rsquo;s explanation was wrong (our first account of why four paintings fit), we caught it by checking the four-equation system numerically.</p>

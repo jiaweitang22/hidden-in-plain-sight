@@ -510,7 +510,7 @@ training run per setting), all tables and figures, "What we borrowed", the agent
 
 **Checked.** Old and new article diffed number by number; every removed number is in a table or caption or went
 with its claim. Preview: no console errors, no broken anchors or images, no raw math. Length 3,454 → about 3,500 words
-(counted over p, li, h2, h3, blockquote, figcaption and td, like `page.js`), still 15 min. Not committed.
+(counted over p, li, h2, h3, blockquote, figcaption and td, like `page.js`), still 15 min. Committed and pushed later the same day (90c7357).
 - Later the same day (user's feedback): the "·" between per-painting values was unclear and not good reporting.
   Both results tables now have one row per painting, grouped by scene (the between-spots table one row per walk,
   painting → spot, with the five Trio walks that were summarised as "3° to 16°" now listed separately: 9°, 7°, 16°, 3°, 8°). The SH table has a
@@ -535,3 +535,10 @@ with its claim. Preview: no console errors, no broken anchors or images, no raw 
   why our single-painting cloud reads as bands. Re-checked: number diff against HEAD (every dropped number moved to a
   table or caption or went with its claim; new 3°, 7°, 8°, 9° from `results/between/summary.json`), Fig 2's slider
   and snap button, Fig 7's live-viewer load, no console errors, 15 min.
+- Advisor review pass after the push (user's request): no blocking errors. Fixed three wordings: the Pair I note
+  now names the recognisability score (it sat under an SSIM table); "for centuries" now attaches to paint only (hung
+  objects are recent); "Two ideas carry beyond splats" became "Two ideas are worth keeping" (the colour tilt is a splat
+  feature). The intro's "Earlier work gets parts of this" became "has pieces of this" (the problem section says "some
+  of these"). Re-read the rendered second half; checked the live site in a browser (scene notes on their own line,
+  images and live viewer load, no console errors). The brush-stroke files were moved to the Trash at the user's
+  request; `results/strokes/` (ignored by git) is still on disk.
