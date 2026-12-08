@@ -551,3 +551,85 @@ with its claim. Preview: no console errors, no broken anchors or images, no raw 
   against `results/vm_eval/eval_a3_pearl_earring{,_jit}/reveal.json` and `results/between/summary.json`. Cut to hold
   15 min: repeats in the 3DGS paragraph, "What we borrowed", Results and the Fig 5 caption. Gallery (user's request):
   "How it works" removed from the header; it opened the same article as "About the project".
+
+## 2026-12-07 — Entry 19: a four-page PDF for Gradescope
+
+**Why.** Staff on Ed: the final project artifact has no required length, "but please keep it under 4 pages".
+Gradescope takes one PDF. The article prints far longer, so we made a separate short version and left the article
+as is. It has to cover what the course PDF asks of a CS180 final report (the problem, methodology and data, unique
+insights) and what the Gradescope assignment recommends (position the project against existing work).
+
+**What.** `report/report.html`, printed with headless Chrome to `report/hidden-in-plain-sight.pdf` (letter, two
+columns, 9 pt body). It lives outside `web/`, so a push does not publish it.
+- **Structure.** Labelled sections, one for each part the course asks for: Problem, Related work (Table 1, the
+  3DGS definition and "What we borrowed", moved up from the end), Data, Method (steps one and two), The turn,
+  Results (Tables 2 and 3), Studies, Reveal zone, Insights and Limitations, then the agents paragraph and references.
+  The sections are not numbered, because the method steps (1–6) and requirements (1–4) already are.
+- **The gallery comes first (user's request).** Under the title, a boxed "Try the gallery" link, and the last line is
+  "Ten paintings are hiding in five clouds. Now go find them" with the gallery link. Code and the web version of the
+  write-up are secondary links. All URLs are printed in full.
+- **Style.** Workshop-paper formatting (user's request; only the look, not a paper restructure): Times New Roman,
+  two columns, a centred title block, run-in bold headings, rule-only tables, and a page number centred in the footer.
+  Fig 1 is the article's four hero stills. Two earlier looks were dropped: a site-matching style and a plain sans
+  style. Table 1 sits after the related-work text, so page 1 has no gap.
+- **Text.** Most of it is lifted from the article as is.
+- **Condensed or reworded:**
+  - the Table 3 painting names, shortened to *Wave*, *Starry Night* and so on;
+  - the *Impression, Sunrise* note, moved to the Table 3 caption as "recognisability score only 0.85 at its own
+    spot (SSIM 0.96)";
+  - the SH-degree table, folded into one sentence (0.86 and 0.84, against 0.97 and 0.95; degree 2 adds under 0.01;
+    the article has 0.861, 0.839, 0.967, 0.948, 0.970 and 0.956);
+  - the four-paintings study, which merges the Fig 9 caption into its text and keeps the "does not explain the fit"
+    caveat;
+  - the reveal-zone section, which folds the Fig 11 caption into the text, keeps "probably blurrier" and the 60°
+    numbers, and names the single-painting cloud;
+  - the Pearl Earring sentence, which now cites the 40° halfway score (0.33) in place of Fig 6;
+  - "What we learned", which drops the list of surprises;
+  - the "What we borrowed" clause, which says "credited where we use them";
+  - Table 1's intro sentence, which became part of its caption;
+  - the references and painting credits, condensed (artists listed, sources online).
+- **Cut:**
+  - the interactive diagram and the two-camera figure;
+  - the Pearl Earring walk figure, the capacity chart, the 15° figure and the reveal-zone chart;
+  - the 15° study and the "half a million specks" note;
+  - the Varini and Murphy sentence (Table 1 lists them).
+
+**Checks.**
+- `pdfinfo`: 4 pages. All fonts are embedded.
+- Every page was viewed as an image after the last render: figures load, no table is clipped, and no page has a gap.
+- 4 clickable links to 3 addresses (the gallery is linked twice: under the title and in the last line).
+- Every number in the PDF text appears in `web/index.html`, except three: 0.86 and 0.84 (the article's 0.861 and
+  0.839, rounded) and the "22" in the URL.
+- An advisor review caught wording that ran ahead of the evidence in an earlier draft. That has been fixed: the jitter
+  paragraph, the Table 3 footnote, the four-paintings caveat and the Mip-Splatting clause.
+- Cold review (user's request): a fresh agent, given only the course PDF, the two staff statements and this PDF, put it
+  in the top bucket (about 90/100, ±4), with every required item met. Three fixes that keep the length (the user turned down a fourth: naming the Trio scene in Fig 1):
+  - the data section now names NCC as "our recognisability score";
+  - "0.988 with one painting" is marked as a study cloud, separate from the gallery's;
+  - the Pearl Earring sentence names its path (toward the Wave, 40° = halfway), so it no longer reads against Fig 3's
+    35° view.
+
+  Not taken up: a human test (ruled out), proposal-only items (timing, next steps) and a new schematic figure (no
+  room). Still 4 pages, every page viewed, numbers re-checked.
+- Emphasis trimmed to paper conventions (user's request):
+  - The pull quote ("Depth can scramble a picture's columns. It barely touches its rows.") is gone; it repeated the
+    sentence before it.
+  - Bold went from 35 phrases to 14: kept on run-in labels (the four requirements, "What is ours", "The paintings.",
+    "The clouds.", "The measurements.", the limitation lead-ins) and the two highlighted table cells.
+  - Defined terms (3D Gaussian splatting, recognisability score, motion parallax, epipolar line, visual hull,
+    view-dependent colour) became italic.
+  - Italic emphasis was dropped except on terms where they are defined and on painting titles; the feedback quote is
+    now in roman with quotation marks.
+  - Still 4 pages, every page viewed, numbers re-checked.
+- The italic subtitle under the title was removed (user's request): workshop papers have none.
+- Two proposal answers added (user's decision, after re-reading the staff guidance): the Gradescope assignment
+  "strongly recommend[s]" a write-up that answers the proposal questions, and the earlier cold review left two out.
+  - Cost ("how long will it take"): the data section says each cloud is placed once, then fitted for 1,500 gsplat
+    steps on a single Colab T4. Step count from each `web/scenes/*/scene.json`. Wall-clock time was never recorded, so
+    the PDF gives none.
+  - Next steps: a short paragraph after Limitations with two experiments: vary the speck budget, to test the
+    capacity guess in "Four paintings fit", and place specks on a surface, to test whether a lone painting's side view
+    stops reading as a tube. The tube limitation no longer repeats the second experiment.
+  - Still 4 pages; every page viewed; the web article is unchanged.
+- Not submitted: uploading to Gradescope, assigning pages and adding teammates are the user's step (due 12/15,
+  11:59 PM, no late days).
