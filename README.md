@@ -50,7 +50,7 @@ uv venv .venv && uv pip install --python .venv/bin/python numpy pillow plyfile m
 ```
 
 View the site locally. The scene clouds are committed (`web/scenes/*/scene.ply`, 39–58 MB each). The same
-folder is published with GitHub Pages by `.github/workflows/pages.yml`.
+folder is published with GitHub Pages by `.github/workflows/pages.yml`, which also copies the report PDF (`report/hidden-in-plain-sight.pdf`) to the site root; copy it into `web/` yourself for the local preview's "Report (PDF)" link.
 
 ```bash
 python3 -m http.server 8123 --directory web

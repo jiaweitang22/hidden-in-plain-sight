@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The 4-page report (also our Gradescope artifact) lives in report/; publish it at the site root.
+      - run: cp report/hidden-in-plain-sight.pdf web/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
