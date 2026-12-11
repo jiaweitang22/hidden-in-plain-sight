@@ -35,7 +35,7 @@ hide two or three different paintings, each with its own secret spot.
 | `hips/tour_video.py` | Tour video of a scene: start pose, then each secret spot in turn (used for `web/media/hero_trio.mp4`) |
 | `remote/` | Running on a Colab GPU with the Colab CLI (bootstrap, helpers, experiment scripts) |
 | `targets/` | Square crops of the public-domain paintings (`make_art.py`; sources in `targets/art/SOURCES.md`) |
-| `web/` | Project page (`index.html`, the report PDF full-screen) and the 3D viewer (`viewer.html`, three.js + Spark) |
+| `web/` | Landing page (`index.html`: links to the report PDF, the code and the viewer) and the 3D viewer (`viewer.html`, three.js + Spark) |
 | `docs/` | Process images, figures, and `prior_work.md` (techniques borrowed from related work) |
 | `tests/` | CPU tests for cameras, the PLY format, projection and carving |
 | `PROCESS.md` | Process log: what we tried, what failed, why we pivoted |

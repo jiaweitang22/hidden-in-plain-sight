@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hidden in Plain Sight: Paintings Hidden in Gaussian Splats</title>
-  <meta name="description" content="Famous public-domain paintings hidden inside 3D clouds of Gaussian splats, each visible from one secret spot; up to three paintings in a single cloud. CS180 (Fall 2026) final project report.">
+  <meta name="description" content="Famous public-domain paintings hidden inside 3D clouds of Gaussian splats, each visible from one secret spot; up to three paintings in a single cloud. CS180 (Fall 2026) final project.">
   <meta property="og:title" content="Hidden in Plain Sight">
   <meta property="og:description" content="Famous paintings hidden inside 3D clouds of specks. From almost everywhere you see noise; from one spot, a masterpiece.">
   <meta property="og:image" content="media/trio_1_secret.jpg">
@@ -13,33 +13,47 @@
     if (new URLSearchParams(location.search).has("scene")) location.replace("viewer.html" + location.search + location.hash);
   </script>
   <style>
-    html, body { margin: 0; height: 100%; background: #f4f3f0; color: #1f1e1c;
-                 font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body { display: flex; flex-direction: column; }
-    header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 16px;
-             border-bottom: 1px solid rgba(31, 30, 28, 0.12); }
-    header h1 { margin: 0; font-size: 17px; font-weight: 600; }
-    header .who { color: #6b6862; font-size: 13px; }
-    header nav { margin-left: auto; display: flex; gap: 14px; }
-    header a { color: inherit; }
-    header a.primary { background: #1f1e1c; color: #f4f3f0; padding: 6px 12px; border-radius: 6px; text-decoration: none; }
-    object { flex: 1; width: 100%; border: 0; }
-    .fallback { padding: 24px 16px; }
+    :root { --bg: #f4f3f0; --ink: #1f1e1c; --muted: #6b6862; --line: rgba(31, 30, 28, 0.12); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink);
+                 font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 20px 32px; text-align: center; }
+    h1 { margin: 0; font: 600 clamp(36px, 7vw, 56px)/1.05 Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
+    .sub { margin: 14px auto 0; max-width: 560px; color: var(--muted); font-size: 19px; }
+    .who { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+    video { display: block; width: 100%; max-width: 480px; height: auto; aspect-ratio: 1; margin: 32px auto 0;
+            border-radius: 12px; background: #000; }
+    .cap { margin: 10px auto 0; max-width: 480px; font-size: 14px; color: var(--muted); }
+    .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 36px 0 0; }
+    .links a { display: block; padding: 18px 16px; border: 1px solid var(--line); border-radius: 10px;
+               background: #fff; color: inherit; text-decoration: none; text-align: left; transition: border-color .15s, transform .15s; }
+    .links a:hover, .links a:focus-visible { border-color: var(--ink); transform: translateY(-2px); }
+    .links a.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .links b { display: block; font-size: 17px; }
+    .links span { display: block; margin-top: 4px; font-size: 14px; opacity: 0.75; }
+    footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+    footer a { color: inherit; }
+    @media (max-width: 600px) { .links { grid-template-columns: 1fr; } main { padding-top: 32px; } }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Hidden in Plain Sight</h1>
-    <span class="who">Jiawei Tang, Mohul Shukla, Rushil Saraf, Saksham Jain &middot; CS180, Fall 2026</span>
-    <nav>
-      <a href="hidden-in-plain-sight.pdf" download>Download PDF</a>
-      <a href="https://github.com/jiaweitang22/hidden-in-plain-sight">Code</a>
-      <a class="primary" href="viewer.html">Open the 3D gallery &rarr;</a>
-    </nav>
-  </header>
-  <!-- Browsers that cannot show a PDF inline (most phones) show the fallback instead. -->
-  <object data="hidden-in-plain-sight.pdf" type="application/pdf" aria-label="Project report (PDF)">
-    <p class="fallback">Your browser cannot show the report here. <a href="hidden-in-plain-sight.pdf">Open the report (PDF)</a>.</p>
-  </object>
+<main>
+  <h1>Hidden in Plain Sight</h1>
+  <p class="sub">Famous paintings hidden inside 3D clouds of coloured specks. From almost everywhere you see noise; from one secret spot, a masterpiece. One cloud can hide three.</p>
+  <p class="who">Jiawei Tang, Mohul Shukla, Rushil Saraf and Saksham Jain &middot; CS180 final project &middot; UC Berkeley, Fall 2026</p>
+
+  <video src="media/hero_trio.mp4" poster="media/trio_0_start.jpg" width="480" height="480"
+         autoplay muted loop playsinline preload="metadata"
+         aria-label="A camera flies around one cloud of coloured specks. The specks line up into The Great Wave, scatter, line up into The Starry Night, scatter again, and finally form Girl with a Pearl Earring from above."></video>
+  <p class="cap">One cloud, three secret spots: <i>The Great Wave</i>, <i>The Starry Night</i> and <i>Girl with a Pearl Earring</i>.</p>
+
+  <nav class="links" aria-label="Project">
+    <a class="primary" href="viewer.html"><b>Open the 3D gallery &rarr;</b><span>Fly around the clouds in your browser and find the paintings.</span></a>
+    <a href="hidden-in-plain-sight.pdf"><b>Read the report</b><span>4-page PDF: method, measurements and limits.</span></a>
+    <a href="https://github.com/jiaweitang22/hidden-in-plain-sight"><b>See the code</b><span>GitHub: pipeline, experiments and this site.</span></a>
+  </nav>
+
+  <footer>Paintings are public domain, via <a href="https://github.com/jiaweitang22/hidden-in-plain-sight/blob/main/targets/art/SOURCES.md">Wikimedia Commons</a>.</footer>
+</main>
 </body>
 </html>
