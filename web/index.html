@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,7 +14,6 @@
   <script>
     // Old links pointed at the viewer as the site root (/?scene=...). Send them to the viewer.
     if (new URLSearchParams(location.search).has("scene")) location.replace("viewer.html" + location.search + location.hash);
-    document.documentElement.className = "js";
   </script>
   <style>
     :root { --bg: #000; --ink: #f5f5f7; --muted: #86868b; --blue: #2997ff; --card: #161617; }
@@ -52,29 +51,6 @@
     .hero video { display: block; width: min(820px, 100%); height: auto; aspect-ratio: 1; margin: 40px auto 0; background: #000; }
     .who { margin: 20px 0 0; font-size: 14px; color: var(--muted); }
 
-    /* The reveal: one image pinned while you scroll, the cloud turning into each painting */
-    .reveal { position: relative; height: 400vh; margin-top: 120px; }
-    .pin { position: sticky; top: 52px; height: calc(100vh - 52px); display: flex; flex-direction: column;
-           align-items: center; justify-content: center; padding: 0 22px 24px; }
-    .kicker { margin: 0 0 18px; font-size: 21px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
-    .frames { position: relative; width: min(64vh, 88vw, 640px); aspect-ratio: 1; }
-    .frames img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 18px; opacity: 0;
-                  transform: scale(0.96); transition: opacity 0.7s ease, transform 0.9s cubic-bezier(.2, .7, .2, 1); }
-    .frames img.on { opacity: 1; transform: none; }
-    .labels { position: relative; height: 1.2em; width: 100%; margin: 24px 0 0; font-size: clamp(28px, 4.4vw, 48px);
-              font-weight: 700; line-height: 1.1; text-align: center; letter-spacing: -0.01em; }
-    .labels p { position: absolute; inset: 0; margin: 0; opacity: 0; transform: translateY(14px); transition: opacity 0.5s, transform 0.6s; }
-    .labels p.on { opacity: 1; transform: none; }
-    .labels .num { color: var(--muted); }
-    .dots { display: flex; gap: 8px; margin-top: 22px; }
-    .dots i { width: 8px; height: 8px; border-radius: 50%; background: #424245; transition: background 0.3s, width 0.3s; }
-    .dots i.on { background: var(--ink); width: 24px; border-radius: 4px; }
-    /* Without JavaScript: a plain grid instead of the pinned sequence. */
-    .no-js .reveal { height: auto; }
-    .no-js .pin { position: static; height: auto; }
-    .no-js .frames { width: min(1000px, 100%); aspect-ratio: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .no-js .frames img { position: static; opacity: 1; transform: none; height: auto; }
-    .no-js .labels, .no-js .dots { display: none; }
 
     /* Closing tiles */
     .end { max-width: 1000px; margin: 0 auto; padding: 120px 22px 40px; text-align: center; }
@@ -99,11 +75,10 @@
       .hero { padding-top: 48px; }
       .tiles { grid-template-columns: 1fr; }
       .tiles a { min-height: 0; }
-      .no-js .frames { grid-template-columns: repeat(2, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .frames img, .labels p, .tiles a { transition: none; transform: none; }
+       .tiles a { transition: none; transform: none; }
     }
   </style>
 </head>
@@ -132,25 +107,6 @@
     <p class="who">Jiawei Tang, Mohul Shukla, Rushil Saraf and Saksham Jain &middot; UC Berkeley, Fall 2026</p>
   </section>
 
-  <section class="reveal" id="reveal" aria-label="One cloud, three secret spots">
-    <div class="pin">
-      <p class="kicker">One cloud, three secret spots.</p>
-      <div class="frames">
-        <img class="on" src="media/trio_0_start.jpg" width="720" height="720" alt="Coloured noise: the cloud from the gallery's starting view.">
-        <img src="media/trio_1_secret.jpg" width="720" height="720" alt="The same cloud from its first secret spot: The Great Wave.">
-        <img src="media/trio_2_secret.jpg" width="720" height="720" alt="The same cloud from its second secret spot: The Starry Night.">
-        <img src="media/trio_3_secret.jpg" width="720" height="720" alt="The same cloud from its third secret spot: Girl with a Pearl Earring.">
-      </div>
-      <div class="labels" aria-hidden="true">
-        <p class="on">From the start: noise.</p>
-        <p><span class="num">1.</span> <i>The Great Wave</i></p>
-        <p><span class="num">2.</span> <i>The Starry Night</i></p>
-        <p><span class="num">3.</span> <i>Girl with a Pearl Earring</i></p>
-      </div>
-      <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-    </div>
-  </section>
-
   <section class="end">
     <h2>Find the paintings.</h2>
     <div class="tiles">
@@ -163,26 +119,5 @@
 
 <footer>Paintings are public domain, via <a href="https://github.com/jiaweitang22/hidden-in-plain-sight/blob/main/targets/art/SOURCES.md">Wikimedia Commons</a>.</footer>
 
-<script>
-  // Pin the frames and step through them as the reveal section scrolls past.
-  (function () {
-    const sec = document.getElementById("reveal");
-    const groups = [sec.querySelectorAll(".frames img"), sec.querySelectorAll(".labels p"), sec.querySelectorAll(".dots i")];
-    const n = groups[0].length;
-    let cur = 0;
-    function update() {
-      const r = sec.getBoundingClientRect();
-      const span = r.height - innerHeight;
-      const t = span > 0 ? Math.min(Math.max(-r.top / span, 0), 0.999) : 0;
-      const i = Math.floor(t * n);
-      if (i === cur) return;
-      cur = i;
-      for (const g of groups) g.forEach((el, k) => el.classList.toggle("on", k === i));
-    }
-    addEventListener("scroll", update, { passive: true });
-    addEventListener("resize", update);
-    update();
-  })();
-</script>
 </body>
 </html>
