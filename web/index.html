@@ -25,22 +25,11 @@
     a { color: var(--blue); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Local nav, as on a product page */
-    .nav { position: sticky; top: 0; z-index: 10; background: rgba(0, 0, 0, 0.72);
-           -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-           border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-    .nav-in { max-width: 1000px; margin: 0 auto; padding: 0 22px; height: 52px; display: flex; align-items: center; gap: 24px; }
-    .nav-title { font-size: 21px; font-weight: 600; color: var(--ink); margin-right: auto; letter-spacing: 0.01em; }
-    .nav-title:hover { text-decoration: none; }
-    .nav a.l { font-size: 12px; color: var(--ink); opacity: 0.8; }
-    .nav a.l:hover { opacity: 1; text-decoration: none; }
     .pill { display: inline-block; border-radius: 980px; background: #0071e3; color: #fff; font-weight: 400; }
     .pill:hover { background: #0077ed; text-decoration: none; }
-    .nav .pill { font-size: 12px; padding: 4px 12px; white-space: nowrap; }
-    .nav-title { white-space: nowrap; }
 
     /* Hero */
-    .hero { text-align: center; padding: 72px 22px 0; }
+    .hero { text-align: center; padding: 96px 22px 0; }
     .eyebrow { margin: 0; font-size: 21px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
     h1 { margin: 6px 0 0; font-size: clamp(48px, 9vw, 96px); line-height: 1.04; font-weight: 700; letter-spacing: -0.015em; }
     .tag { margin: 14px auto 0; max-width: 680px; font-size: clamp(21px, 2.6vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: 0.004em;
@@ -69,10 +58,7 @@
     footer a { color: inherit; text-decoration: underline; }
 
     @media (max-width: 734px) {
-      .nav a.l { display: none; }
-      .nav-in { gap: 12px; }
-      .nav-title { font-size: 17px; }
-      .hero { padding-top: 48px; }
+      .hero { padding-top: 64px; }
       .tiles { grid-template-columns: 1fr; }
       .tiles a { min-height: 0; }
     }
@@ -83,15 +69,6 @@
   </style>
 </head>
 <body>
-<nav class="nav" aria-label="Project">
-  <div class="nav-in">
-    <a class="nav-title" href="#top">Hidden in Plain Sight</a>
-    <a class="l" href="hidden-in-plain-sight.pdf">Report</a>
-    <a class="l" href="https://github.com/jiaweitang22/hidden-in-plain-sight">Code</a>
-    <a class="pill" href="viewer.html">Open the gallery</a>
-  </div>
-</nav>
-
 <main id="top">
   <section class="hero">
     <p class="eyebrow">CS180 final project</p>
