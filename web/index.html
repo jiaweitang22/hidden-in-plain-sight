@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hidden in Plain Sight: Paintings Hidden in Gaussian Splats</title>
   <meta name="description" content="Famous public-domain paintings hidden inside 3D clouds of Gaussian splats, each visible from one secret spot; up to three paintings in a single cloud. CS180 (Fall 2026) final project.">
+  <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Hidden in Plain Sight">
   <meta property="og:description" content="Famous paintings hidden inside 3D clouds of specks. From almost everywhere you see noise; from one spot, a masterpiece.">
   <meta property="og:image" content="https://jiaweitang22.github.io/hidden-in-plain-sight/media/trio_1_secret.jpg">
@@ -13,63 +14,175 @@
   <script>
     // Old links pointed at the viewer as the site root (/?scene=...). Send them to the viewer.
     if (new URLSearchParams(location.search).has("scene")) location.replace("viewer.html" + location.search + location.hash);
+    document.documentElement.className = "js";
   </script>
   <style>
-    :root { --bg: #f4f3f0; --ink: #1f1e1c; --muted: #6b6862; --line: rgba(31, 30, 28, 0.12); }
+    :root { --bg: #000; --ink: #f5f5f7; --muted: #86868b; --blue: #2997ff; --card: #161617; }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body { margin: 0; background: var(--bg); color: var(--ink);
-                 font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-    main { max-width: 760px; margin: 0 auto; padding: 48px 20px 32px; text-align: center; }
-    h1 { margin: 0; font: 600 clamp(36px, 7vw, 56px)/1.05 Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
-    .sub { margin: 14px auto 0; max-width: 560px; color: var(--muted); font-size: 19px; }
-    .who { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
-    video { display: block; width: 100%; max-width: 480px; height: auto; aspect-ratio: 1; margin: 32px auto 0;
-            border-radius: 12px; background: #000; }
-    .cap { margin: 10px auto 0; max-width: 480px; font-size: 14px; color: var(--muted); }
-    .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 36px 0 0; padding: 0; list-style: none; }
-    .strip li { margin: 0; }
-    .strip img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; background: #000; }
-    .strip span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.3; color: var(--muted); }
-    .strip li:first-child span { color: var(--ink); }
-    .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 36px 0 0; }
-    .links a { display: block; padding: 18px 16px; border: 1px solid var(--line); border-radius: 10px;
-               background: #fff; color: inherit; text-decoration: none; text-align: left; transition: border-color .15s, transform .15s; }
-    .links a:hover, .links a:focus-visible { border-color: var(--ink); transform: translateY(-2px); }
-    .links a.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .links b { display: block; font-size: 17px; }
-    .links span { display: block; margin-top: 4px; font-size: 14px; opacity: 0.75; }
-    footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
-    footer a { color: inherit; }
-    @media (max-width: 600px) { .links { grid-template-columns: 1fr; } .strip { grid-template-columns: repeat(2, 1fr); } main { padding-top: 32px; } }
+                 font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+                 -webkit-font-smoothing: antialiased; letter-spacing: -0.022em; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Local nav, as on a product page */
+    .nav { position: sticky; top: 0; z-index: 10; background: rgba(0, 0, 0, 0.72);
+           -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+           border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .nav-in { max-width: 1000px; margin: 0 auto; padding: 0 22px; height: 52px; display: flex; align-items: center; gap: 24px; }
+    .nav-title { font-size: 21px; font-weight: 600; color: var(--ink); margin-right: auto; letter-spacing: 0.01em; }
+    .nav-title:hover { text-decoration: none; }
+    .nav a.l { font-size: 12px; color: var(--ink); opacity: 0.8; }
+    .nav a.l:hover { opacity: 1; text-decoration: none; }
+    .pill { display: inline-block; border-radius: 980px; background: #0071e3; color: #fff; font-weight: 400; }
+    .pill:hover { background: #0077ed; text-decoration: none; }
+    .nav .pill { font-size: 12px; padding: 4px 12px; white-space: nowrap; }
+    .nav-title { white-space: nowrap; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 72px 22px 0; }
+    .eyebrow { margin: 0; font-size: 21px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+    h1 { margin: 6px 0 0; font-size: clamp(48px, 9vw, 96px); line-height: 1.04; font-weight: 700; letter-spacing: -0.015em; }
+    .tag { margin: 14px auto 0; max-width: 680px; font-size: clamp(21px, 2.6vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: 0.004em;
+           background: linear-gradient(90deg, #a8c0ff, #f3d7a6 50%, #f6a5a5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ctas { margin: 28px 0 0; display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; }
+    .ctas .pill { font-size: 17px; padding: 12px 22px; }
+    .more::after { content: " \203A"; }
+    .hero video { display: block; width: min(820px, 100%); height: auto; aspect-ratio: 1; margin: 40px auto 0; background: #000; }
+    .who { margin: 20px 0 0; font-size: 14px; color: var(--muted); }
+
+    /* The reveal: one image pinned while you scroll, the cloud turning into each painting */
+    .reveal { position: relative; height: 400vh; margin-top: 120px; }
+    .pin { position: sticky; top: 52px; height: calc(100vh - 52px); display: flex; flex-direction: column;
+           align-items: center; justify-content: center; padding: 0 22px 24px; }
+    .kicker { margin: 0 0 18px; font-size: 21px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+    .frames { position: relative; width: min(64vh, 88vw, 640px); aspect-ratio: 1; }
+    .frames img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 18px; opacity: 0;
+                  transform: scale(0.96); transition: opacity 0.7s ease, transform 0.9s cubic-bezier(.2, .7, .2, 1); }
+    .frames img.on { opacity: 1; transform: none; }
+    .labels { position: relative; height: 1.2em; width: 100%; margin: 24px 0 0; font-size: clamp(28px, 4.4vw, 48px);
+              font-weight: 700; line-height: 1.1; text-align: center; letter-spacing: -0.01em; }
+    .labels p { position: absolute; inset: 0; margin: 0; opacity: 0; transform: translateY(14px); transition: opacity 0.5s, transform 0.6s; }
+    .labels p.on { opacity: 1; transform: none; }
+    .labels .num { color: var(--muted); }
+    .dots { display: flex; gap: 8px; margin-top: 22px; }
+    .dots i { width: 8px; height: 8px; border-radius: 50%; background: #424245; transition: background 0.3s, width 0.3s; }
+    .dots i.on { background: var(--ink); width: 24px; border-radius: 4px; }
+    /* Without JavaScript: a plain grid instead of the pinned sequence. */
+    .no-js .reveal { height: auto; }
+    .no-js .pin { position: static; height: auto; }
+    .no-js .frames { width: min(1000px, 100%); aspect-ratio: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .no-js .frames img { position: static; opacity: 1; transform: none; height: auto; }
+    .no-js .labels, .no-js .dots { display: none; }
+
+    /* Closing tiles */
+    .end { max-width: 1000px; margin: 0 auto; padding: 120px 22px 40px; text-align: center; }
+    .end h2 { margin: 0; font-size: clamp(40px, 6vw, 64px); line-height: 1.06; font-weight: 700; letter-spacing: -0.01em; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 48px 0 0; text-align: left; }
+    .tiles a { display: flex; flex-direction: column; min-height: 200px; padding: 28px; border-radius: 18px; background: var(--card); color: var(--ink);
+               transition: transform 0.3s cubic-bezier(.2, .7, .2, 1); }
+    .tiles a:hover, .tiles a:focus-visible { transform: scale(1.02); text-decoration: none; }
+    .tiles b { font-size: 24px; line-height: 1.17; font-weight: 600; }
+    .tiles span { margin-top: 8px; font-size: 17px; color: var(--muted); }
+    .tiles em { margin-top: auto; padding-top: 20px; font-style: normal; color: var(--blue); }
+    .tiles em::after { content: " \203A"; }
+    .tiles a.main { background: linear-gradient(160deg, #1d2a44, #161617 70%); }
+    footer { max-width: 1000px; margin: 0 auto; padding: 24px 22px 48px; font-size: 12px; color: var(--muted);
+             border-top: 1px solid #424245; }
+    footer a { color: inherit; text-decoration: underline; }
+
+    @media (max-width: 734px) {
+      .nav a.l { display: none; }
+      .nav-in { gap: 12px; }
+      .nav-title { font-size: 17px; }
+      .hero { padding-top: 48px; }
+      .tiles { grid-template-columns: 1fr; }
+      .tiles a { min-height: 0; }
+      .no-js .frames { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .frames img, .labels p, .tiles a { transition: none; transform: none; }
+    }
   </style>
 </head>
 <body>
-<main>
-  <h1>Hidden in Plain Sight</h1>
-  <p class="sub">Famous paintings hidden inside 3D clouds of coloured specks. From almost everywhere you see noise; from one secret spot, a masterpiece. One cloud can hide three.</p>
-  <p class="who">Jiawei Tang, Mohul Shukla, Rushil Saraf and Saksham Jain &middot; CS180 final project &middot; UC Berkeley, Fall 2026</p>
+<nav class="nav" aria-label="Project">
+  <div class="nav-in">
+    <a class="nav-title" href="#top">Hidden in Plain Sight</a>
+    <a class="l" href="hidden-in-plain-sight.pdf">Report</a>
+    <a class="l" href="https://github.com/jiaweitang22/hidden-in-plain-sight">Code</a>
+    <a class="pill" href="viewer.html">Open the gallery</a>
+  </div>
+</nav>
 
-  <video src="media/hero_trio.mp4" poster="media/trio_0_start.jpg" width="480" height="480"
-         autoplay muted loop playsinline preload="metadata"
-         aria-label="A camera flies around one cloud of coloured specks. The specks line up into The Great Wave, scatter, line up into The Starry Night, scatter again, and finally form Girl with a Pearl Earring from above."></video>
-  <p class="cap">One cloud, three secret spots: <i>The Great Wave</i>, <i>The Starry Night</i> and <i>Girl with a Pearl Earring</i>.</p>
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">CS180 final project</p>
+    <h1>Hidden in Plain Sight</h1>
+    <p class="tag">Famous paintings hidden inside 3D clouds of coloured specks.</p>
+    <div class="ctas">
+      <a class="pill" href="viewer.html">Open the 3D gallery</a>
+      <a class="more" href="hidden-in-plain-sight.pdf">Read the report</a>
+    </div>
+    <video src="media/hero_trio.mp4" poster="media/trio_0_start.jpg" width="820" height="820"
+           autoplay muted loop playsinline preload="metadata"
+           aria-label="A camera flies around one cloud of coloured specks. The specks line up into The Great Wave, scatter, line up into The Starry Night, scatter again, and finally form Girl with a Pearl Earring from above."></video>
+    <p class="who">Jiawei Tang, Mohul Shukla, Rushil Saraf and Saksham Jain &middot; UC Berkeley, Fall 2026</p>
+  </section>
 
-  <nav class="links" aria-label="Project">
-    <a class="primary" href="viewer.html"><b>Open the 3D gallery &rarr;</b><span>Fly around the clouds in your browser and find the paintings.</span></a>
-    <a href="hidden-in-plain-sight.pdf"><b>Read the report</b><span>4-page PDF: method, measurements and limits.</span></a>
-    <a href="https://github.com/jiaweitang22/hidden-in-plain-sight"><b>See the code</b><span>GitHub: pipeline, experiments and this site.</span></a>
-  </nav>
+  <section class="reveal" id="reveal" aria-label="One cloud, three secret spots">
+    <div class="pin">
+      <p class="kicker">One cloud, three secret spots.</p>
+      <div class="frames">
+        <img class="on" src="media/trio_0_start.jpg" width="720" height="720" alt="Coloured noise: the cloud from the gallery's starting view.">
+        <img src="media/trio_1_secret.jpg" width="720" height="720" alt="The same cloud from its first secret spot: The Great Wave.">
+        <img src="media/trio_2_secret.jpg" width="720" height="720" alt="The same cloud from its second secret spot: The Starry Night.">
+        <img src="media/trio_3_secret.jpg" width="720" height="720" alt="The same cloud from its third secret spot: Girl with a Pearl Earring.">
+      </div>
+      <div class="labels" aria-hidden="true">
+        <p class="on">From the start: noise.</p>
+        <p><span class="num">1.</span> <i>The Great Wave</i></p>
+        <p><span class="num">2.</span> <i>The Starry Night</i></p>
+        <p><span class="num">3.</span> <i>Girl with a Pearl Earring</i></p>
+      </div>
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
 
-  <ul class="strip" aria-label="One cloud of specks seen from four places">
-    <li><img src="media/trio_0_start.jpg" width="720" height="720" alt="Coloured noise: the cloud from the gallery's starting view."><span>From the start: noise</span></li>
-    <li><img src="media/trio_1_secret.jpg" width="720" height="720" alt="The same cloud from its first secret spot: The Great Wave." loading="lazy"><span>Spot 1: <i>The Great Wave</i></span></li>
-    <li><img src="media/trio_2_secret.jpg" width="720" height="720" alt="The same cloud a quarter turn round: The Starry Night." loading="lazy"><span>Spot 2: <i>The Starry Night</i></span></li>
-    <li><img src="media/trio_3_secret.jpg" width="720" height="720" alt="The same cloud from almost straight above: Girl with a Pearl Earring." loading="lazy"><span>Spot 3: <i>Girl with a Pearl Earring</i></span></li>
-  </ul>
-
-
-
-  <footer>Paintings are public domain, via <a href="https://github.com/jiaweitang22/hidden-in-plain-sight/blob/main/targets/art/SOURCES.md">Wikimedia Commons</a>.</footer>
+  <section class="end">
+    <h2>Find the paintings.</h2>
+    <div class="tiles">
+      <a class="main" href="viewer.html"><b>Open the 3D gallery</b><span>Fly around the clouds in your browser and find the paintings.</span><em>Open</em></a>
+      <a href="hidden-in-plain-sight.pdf"><b>Read the report</b><span>4-page PDF: method, measurements and limits.</span><em>Read</em></a>
+      <a href="https://github.com/jiaweitang22/hidden-in-plain-sight"><b>See the code</b><span>GitHub: pipeline, experiments and this site.</span><em>View</em></a>
+    </div>
+  </section>
 </main>
+
+<footer>Paintings are public domain, via <a href="https://github.com/jiaweitang22/hidden-in-plain-sight/blob/main/targets/art/SOURCES.md">Wikimedia Commons</a>.</footer>
+
+<script>
+  // Pin the frames and step through them as the reveal section scrolls past.
+  (function () {
+    const sec = document.getElementById("reveal");
+    const groups = [sec.querySelectorAll(".frames img"), sec.querySelectorAll(".labels p"), sec.querySelectorAll(".dots i")];
+    const n = groups[0].length;
+    let cur = 0;
+    function update() {
+      const r = sec.getBoundingClientRect();
+      const span = r.height - innerHeight;
+      const t = span > 0 ? Math.min(Math.max(-r.top / span, 0), 0.999) : 0;
+      const i = Math.floor(t * n);
+      if (i === cur) return;
+      cur = i;
+      for (const g of groups) g.forEach((el, k) => el.classList.toggle("on", k === i));
+    }
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  })();
+</script>
 </body>
 </html>
