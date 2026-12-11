@@ -35,7 +35,7 @@ hide two or three different paintings, each with its own secret spot.
 | `hips/tour_video.py` | Tour video of a scene: start pose, then each secret spot in turn (used for `web/media/hero_trio.mp4`) |
 | `remote/` | Running on a Colab GPU with the Colab CLI (bootstrap, helpers, experiment scripts) |
 | `targets/` | Square crops of the public-domain paintings (`make_art.py`; sources in `targets/art/SOURCES.md`) |
-| `web/` | Project page (`index.html`) and the 3D viewer (`viewer.html`, three.js + Spark) |
+| `web/` | Project page (`index.html`, the report PDF full-screen) and the 3D viewer (`viewer.html`, three.js + Spark) |
 | `docs/` | Process images, figures, and `prior_work.md` (techniques borrowed from related work) |
 | `tests/` | CPU tests for cameras, the PLY format, projection and carving |
 | `PROCESS.md` | Process log: what we tried, what failed, why we pivoted |
@@ -50,7 +50,7 @@ uv venv .venv && uv pip install --python .venv/bin/python numpy pillow plyfile m
 ```
 
 View the site locally. The scene clouds are committed (`web/scenes/*/scene.ply`, 39–58 MB each). The same
-folder is published with GitHub Pages by `.github/workflows/pages.yml`, which also copies the report PDF (`report/hidden-in-plain-sight.pdf`) to the site root; copy it into `web/` yourself for the local preview's "Report (PDF)" link.
+folder is published with GitHub Pages by `.github/workflows/pages.yml`, which also copies the report PDF (`report/hidden-in-plain-sight.pdf`) to the site root; copy it into `web/` yourself for the local preview.
 
 ```bash
 python3 -m http.server 8123 --directory web
