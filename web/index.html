@@ -31,9 +31,6 @@
     .strip img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; background: #000; }
     .strip span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.3; color: var(--muted); }
     .strip li:first-child span { color: var(--ink); }
-    .how { margin: 36px auto 0; max-width: 600px; text-align: left; }
-    .how h2 { margin: 0 0 8px; font: 600 24px/1.2 Georgia, "Times New Roman", serif; text-align: center; }
-    .how p { margin: 0 0 12px; }
     .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 36px 0 0; }
     .links a { display: block; padding: 18px 16px; border: 1px solid var(--line); border-radius: 10px;
                background: #fff; color: inherit; text-decoration: none; text-align: left; transition: border-color .15s, transform .15s; }
@@ -69,14 +66,7 @@
     <li><img src="media/trio_2_secret.jpg" width="720" height="720" alt="The same cloud a quarter turn round: The Starry Night." loading="lazy"><span>Spot 2: <i>The Starry Night</i></span></li>
     <li><img src="media/trio_3_secret.jpg" width="720" height="720" alt="The same cloud from almost straight above: Girl with a Pearl Earring." loading="lazy"><span>Spot 3: <i>Girl with a Pearl Earring</i></span></li>
   </ul>
-  <p class="cap">One cloud of 555k specks. Every frame is a real render, not an edit.</p>
 
-  <section class="how">
-    <h2>How it works</h2>
-    <p><b>Hide one painting.</b> For each pixel of the painting, put a tiny coloured speck somewhere along that pixel&rsquo;s line of sight from a secret camera, at a random depth. From the secret spot every speck lands on its own pixel; step aside and specks at different depths slide by different amounts, so the picture falls apart.</p>
-    <p><b>Hide several in one cloud.</b> Keep only specks that every secret camera sees as part of its own painting, and let each speck show a different colour toward each camera. The specks are 3D Gaussian splats, which already support this (it was built for shiny reflections); we fit all the paintings at once.</p>
-    <p><b>Measure it.</b> The gallery hides ten public-domain paintings in five clouds. From its spot, every painting comes back as a close copy of the original. The report covers how far you can wander before it fades, and what still leaks through.</p>
-  </section>
 
 
   <footer>Paintings are public domain, via <a href="https://github.com/jiaweitang22/hidden-in-plain-sight/blob/main/targets/art/SOURCES.md">Wikimedia Commons</a>.</footer>
